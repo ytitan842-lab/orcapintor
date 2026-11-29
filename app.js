@@ -32,6 +32,10 @@ function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearT
 function hoje(){return new Date().toLocaleDateString("pt-BR")}
 var SERV={pintura:"Pintura",massa:"Massa corrida",selador:"Selador",textura:"Textura",grafiato:"Grafiato"};
 
+/* ---------- abertura: texto do pincel cabe em qualquer celular ---------- */
+function ajustarEscrita(){$$(".escrita text").forEach(function(t){var fs=+t.getAttribute("data-fs");t.setAttribute("font-size",fs);var w=t.getComputedTextLength();if(w>248)t.setAttribute("font-size",(fs*248/w).toFixed(1))})}
+try{ajustarEscrita();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ajustarEscrita);window.addEventListener("load",ajustarEscrita)}catch(e){}
+
 /* ---------- navegação ---------- */
 var stack=[];
 function show(id,noPush){
