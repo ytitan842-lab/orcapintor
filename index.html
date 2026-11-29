@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <div id="app">
@@ -22,22 +22,29 @@
     <div class="logo-top"><span class="logo-mark">🎨</span> Orça<b>Pintor</b></div>
     <div class="wall-anim" aria-hidden="true">
       <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
-        <defs><linearGradient id="gTinta" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff9b45"/></linearGradient></defs>
-        <g class="strokes">
-          <g class="st s1"><path d="M36 62H270"/><path class="fio" d="M36 51H270"/><path class="fio" d="M36 73H270"/></g>
-          <g class="st s2"><path d="M270 108H36"/><path class="fio" d="M270 97H36"/><path class="fio" d="M270 119H36"/></g>
-          <g class="st s3"><path d="M36 154H270"/><path class="fio" d="M36 143H270"/><path class="fio" d="M36 165H270"/></g>
+        <defs>
+          <linearGradient id="gTinta" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="320" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset="1" stop-color="#ff9b45"/></linearGradient>
+          <clipPath id="cl1"><rect x="28" y="40" height="64" width="0"><animate attributeName="width" dur="6s" repeatCount="indefinite" values="0;0;266;266" keyTimes="0;0.05;0.40;1"/></rect></clipPath>
+          <clipPath id="cl2"><rect x="28" y="112" height="56" width="0"><animate attributeName="width" dur="6s" repeatCount="indefinite" values="0;0;266;266" keyTimes="0;0.46;0.82;1"/></rect></clipPath>
+        </defs>
+        <g class="escrita" font-family="Nunito,system-ui,Arial,sans-serif" font-weight="900" fill="url(#gTinta)">
+          <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.9;0.97;1"/>
+          <text clip-path="url(#cl1)" x="160" y="94" text-anchor="middle" font-size="46" textLength="256" lengthAdjust="spacingAndGlyphs">ORÇAMENTO</text>
+          <text clip-path="url(#cl2)" x="160" y="154" text-anchor="middle" font-size="36" textLength="256" lengthAdjust="spacingAndGlyphs">EM <tspan fill="#0f2a47">2</tspan> MINUTOS</text>
         </g>
-        <g class="brush"><g transform="rotate(30) scale(.8)">
-          <path d="M-9 -128 Q0 -136 9 -128 L12 -62 H-12 Z" fill="#b5703a"/>
-          <path d="M-4 -126 Q0 -129 3 -126 L5 -66 H-3 Z" fill="#d18d52" opacity=".7"/>
-          <circle cx="0" cy="-118" r="3" fill="#7a4a24"/>
-          <rect x="-20" y="-64" width="40" height="20" rx="3" fill="#c9d3de"/>
-          <rect x="-20" y="-58" width="40" height="3" fill="#9aa6b3"/>
-          <path d="M-19 -45 H19 L18 -12 Q0 -2 -18 -12 Z" fill="#3b2a1e"/>
-          <path d="M-18 -18 Q0 -6 18 -18 L18 -12 Q0 2 -18 -12 Z" fill="#ff7a1a"/>
-          <path d="M-12 -44 V-14 M-4 -44 V-10 M4 -44 V-10 M12 -44 V-14" stroke="#5a4130" stroke-width="1.5"/>
-        </g></g>
+        <g class="brush">
+          <animateTransform attributeName="transform" type="translate" dur="6s" repeatCount="indefinite" values="32 90;32 90;288 90;32 150;288 150;288 150;32 90" keyTimes="0;0.05;0.40;0.46;0.82;0.92;1"/>
+          <g transform="rotate(30) scale(.8)">
+            <path d="M-9 -128 Q0 -136 9 -128 L12 -62 H-12 Z" fill="#b5703a"/>
+            <path d="M-4 -126 Q0 -129 3 -126 L5 -66 H-3 Z" fill="#d18d52" opacity=".7"/>
+            <circle cx="0" cy="-118" r="3" fill="#7a4a24"/>
+            <rect x="-20" y="-64" width="40" height="20" rx="3" fill="#c9d3de"/>
+            <rect x="-20" y="-58" width="40" height="3" fill="#9aa6b3"/>
+            <path d="M-19 -45 H19 L18 -12 Q0 -2 -18 -12 Z" fill="#3b2a1e"/>
+            <path d="M-18 -18 Q0 -6 18 -18 L18 -12 Q0 2 -18 -12 Z" fill="#ff7a1a"/>
+            <path d="M-12 -44 V-14 M-4 -44 V-10 M4 -44 V-10 M12 -44 V-14" stroke="#5a4130" stroke-width="1.5"/>
+          </g>
+        </g>
       </svg>
     </div>
     <h1>Orçamento de pintura pronto em <span class="hl">2 minutos</span></h1>
@@ -380,7 +387,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
