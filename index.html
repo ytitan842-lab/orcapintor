@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f2a47">
+<title>OrçaPintor · Orçamento de pintura em 2 minutos</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+<!-- ============ 1. ABERTURA ============ -->
+<section class="screen" id="s-abertura">
+  <div class="pad center">
+    <div class="logo-top"><span class="logo-mark">🎨</span> Orça<b>Pintor</b></div>
+    <div class="wall-anim" aria-hidden="true">
+      <div class="paint"></div>
+      <div class="roller"><div class="roller-head"></div><div class="roller-stick"></div></div>
+      <div class="drop d1"></div><div class="drop d2"></div><div class="drop d3"></div>
+    </div>
+    <h1>Orçamento de pintura pronto em <span class="hl">2 minutos</span></h1>
+    <p class="lead">Mede a parede, coloca seus preços e o app calcula tinta, material, prazo e o valor pro cliente.</p>
+    <button class="btn big" data-go="s-perfil">FAZER MEU ORÇAMENTO GRÁTIS</button>
+    <p class="mini">Sem cadastro · funciona no celular</p>
+    <button class="link" id="btnJaComprei">Já comprei? Entrar no app</button>
+  </div>
+</section>
+
+<!-- ============ 2. PERGUNTAS ============ -->
+<section class="screen" id="s-perfil">
+  <div class="pad">
+    <div class="progress"><i style="width:25%"></i></div>
+    <p class="step">Passo 1 de 4</p>
+    <h2>Como posso te chamar?</h2>
+    <label>Seu nome ou nome da empresa
+      <input id="pNome" placeholder="Ex.: João Pinturas" autocomplete="organization">
+    </label>
+    <h2 class="mt">Como você cobra o serviço?</h2>
+    <div class="choice" id="pModo">
+      <button data-v="m2" class="opt"><span>📐</span><b>Por m²</b><small>Preço por metro quadrado</small></button>
+      <button data-v="diaria" class="opt"><span>📅</span><b>Por diária</b><small>Valor por dia de trabalho</small></button>
+    </div>
+    <button class="btn" id="btnPerfilOk">CONTINUAR</button>
+  </div>
+</section>
+
+<!-- ============ 2b. PREÇOS ============ -->
+<section class="screen" id="s-precos">
+  <div class="pad">
+    <div class="progress"><i style="width:50%"></i></div>
+    <p class="step">Passo 2 de 4</p>
+    <h2>Seus preços</h2>
+    <p class="hint">O orçamento usa só os valores que você colocar aqui. Dá pra mudar depois.</p>
+
+    <div id="boxM2" class="card">
+      <h3>Mão de obra por m²</h3>
+      <div class="grid2">
+        <label>Pintura (R$/m²)<input inputmode="decimal" data-k="m2_pintura" placeholder="0,00"></label>
+        <label>Massa (R$/m²)<input inputmode="decimal" data-k="m2_massa" placeholder="0,00"></label>
+        <label>Selador (R$/m²)<input inputmode="decimal" data-k="m2_selador" placeholder="0,00"></label>
+        <label>Textura (R$/m²)<input inputmode="decimal" data-k="m2_textura" placeholder="0,00"></label>
+        <label>Grafiato (R$/m²)<input inputmode="decimal" data-k="m2_grafiato" placeholder="0,00"></label>
+      </div>
+    </div>
+
+    <div id="boxDiaria" class="card">
+      <h3>Diária</h3>
+      <div class="grid2">
+        <label>Sua diária (R$)<input inputmode="decimal" data-k="diaria" placeholder="0,00"></label>
+        <label>Quantos m² pinta por dia<input inputmode="decimal" data-k="prod_pintura" placeholder="40"></label>
+        <label>Diária do ajudante (R$)<input inputmode="decimal" data-k="diaria_ajudante" placeholder="0 = sem ajudante"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Material na sua cidade</h3>
+      <div class="grid2">
+        <label>Lata de tinta 18 L (R$)<input inputmode="decimal" data-k="preco_lata18" placeholder="0,00"></label>
+        <label>Galão de tinta 3,6 L (R$)<input inputmode="decimal" data-k="preco_galao" placeholder="0,00"></label>
+        <label>Massa corrida, lata (R$)<input inputmode="decimal" data-k="preco_massa" placeholder="0,00"></label>
+        <label>Selador, lata 18 L (R$)<input inputmode="decimal" data-k="preco_selador" placeholder="0,00"></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Comparar com a sua região <small>(opcional)</small></h3>
+      <label>Quanto cobram por m² de pintura aí (R$)<input inputmode="decimal" data-k="regiao_m2" placeholder="Deixe vazio se não souber"></label>
+    </div>
+
+    <button class="btn" id="btnPrecosOk">CONTINUAR</button>
+    <button class="link" data-back>Voltar</button>
+  </div>
+</section>
+
+<!-- ============ 3. MEDIDAS ============ -->
+<section class="screen" id="s-medidas">
+  <div class="pad">
+    <div class="progress funnel-only"><i style="width:75%"></i></div>
+    <p class="step funnel-only">Passo 3 de 4</p>
+    <h2>Medidas do serviço</h2>
+    <label>Nome do cliente
+      <input id="mCliente" placeholder="Ex.: Dona Maria">
+    </label>
+    <label class="app-only">Endereço / obra <small>(opcional)</small>
+      <input id="mEndereco" placeholder="Rua, bairro">
+    </label>
+
+    <div class="wall-preview"><svg id="wallSvg" viewBox="0 0 300 180"></svg></div>
+
+    <div id="paredes"></div>
+    <button class="btn ghost small" id="btnAddParede">+ Adicionar parede</button>
+
+    <div class="card">
+      <h3>Descontar aberturas</h3>
+      <div class="grid2">
+        <label>Portas (qtd)<input inputmode="numeric" id="mPortas" value="0" min="0"></label>
+        <label>Janelas (qtd)<input inputmode="numeric" id="mJanelas" value="0" min="0"></label>
+      </div>
+      <p class="hint">Porta padrão 0,80 × 2,10 m · janela padrão 1,20 × 1,00 m (muda em Preços).</p>
+    </div>
+
+    <div class="card">
+      <h3>Serviços</h3>
+      <div class="chips" id="mServicos">
+        <button class="chip on" data-s="pintura">Pintura</button>
+        <button class="chip" data-s="massa">Massa</button>
+        <button class="chip" data-s="selador">Selador</button>
+        <button class="chip" data-s="textura">Textura</button>
+        <button class="chip" data-s="grafiato">Grafiato</button>
+      </div>
+      <label>Demãos de tinta<input inputmode="numeric" id="mDemaos" value="2" min="1" max="4"></label>
+    </div>
+
+    <div class="live" id="liveArea">Área a pintar: <b>0,00 m²</b></div>
+    <button class="btn" id="btnCalcular">CALCULAR ORÇAMENTO</button>
+    <button class="link" data-back>Voltar</button>
+  </div>
+</section>
+
+<!-- ============ 4. ORÇAMENTO PRONTO ============ -->
+<section class="screen" id="s-resultado">
+  <div class="pad">
+    <div class="medal" id="medal"><span>🏅</span></div>
+    <h2 class="center" id="rTitulo">Orçamento pronto!</h2>
+    <p class="center hint" id="rSub"></p>
+
+    <div class="total-box">
+      <small>Valor para o cliente</small>
+      <div class="total" id="rTotal">R$ 0,00</div>
+      <div id="rTotalObs" class="hint"></div>
+    </div>
+
+    <div class="rows" id="rRows"></div>
+    <div id="rRegiao"></div>
+
+    <div class="card app-only" id="ajustes">
+      <h3>Ajustes</h3>
+      <label class="switch-row"><span>Cliente compra o material</span><input type="checkbox" id="aClienteMaterial"></label>
+      <div class="grid2">
+        <label>Desconto (%)<input inputmode="decimal" id="aDescPct" placeholder="0"></label>
+        <label>Desconto (R$)<input inputmode="decimal" id="aDescRs" placeholder="0,00"></label>
+      </div>
+      <label>Validade do orçamento (dias)<input inputmode="numeric" id="aValidade" value="15"></label>
+      <label>Observações<textarea id="aObs" rows="2" placeholder="Ex.: pagamento 50% no início e 50% na entrega"></textarea></label>
+    </div>
+
+    <div class="app-only actions">
+      <button class="btn" id="btnPdf">📄 GERAR PDF</button>
+      <button class="btn whats" id="btnWhats">💬 ENVIAR NO WHATSAPP</button>
+      <button class="btn ghost" id="btnSalvar">💾 Salvar orçamento</button>
+      <button class="link" id="btnVoltarApp">Voltar ao painel</button>
+    </div>
+
+    <div class="funnel-only">
+      <button class="btn big" id="btnVerPdf">VER MEU ORÇAMENTO EM PDF</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. DESTRAVAR ============ -->
+<section class="screen" id="s-paywall">
+  <div class="pad">
+    <h2 class="center">Gostou? <span class="hl">Destrave o OrçaPintor completo</span></h2>
+    <div class="pdf-blur">
+      <div class="pdf-fake" id="pdfFake"></div>
+      <div class="lock">🔒 PDF com sua marca liberado no app completo</div>
+    </div>
+    <ul class="benef">
+      <li>✅ Orçamentos ilimitados</li>
+      <li>✅ PDF com seu nome e logo, pronto pro WhatsApp</li>
+      <li>✅ Histórico de orçamentos e lista de clientes</li>
+      <li>✅ Tabela com seus preços salva</li>
+      <li>✅ Calculadora de tinta</li>
+      <li>✅ Desconto e opção "cliente compra o material"</li>
+    </ul>
+
+    <div class="plans">
+      <a class="plan best" id="planoVitalicio" href="#">
+        <span class="tag">MAIS ESCOLHIDO</span>
+        <b>Vitalício</b>
+        <div class="price">R$ 45</div>
+        <small>pagamento único · acesso pra sempre</small>
+      </a>
+      <a class="plan" id="planoMensal" href="#">
+        <b>Mensal</b>
+        <div class="price">R$ 26,90<small>/mês</small></div>
+        <small>cancele quando quiser</small>
+      </a>
+    </div>
+    <p class="guarantee">🛡️ 7 dias de garantia: se não gostar, devolvemos seu dinheiro.</p>
+    <p class="mini center">Não precisa instalar nada: usa no navegador ou adiciona à tela inicial.</p>
+    <button class="link" id="btnJaComprei2">Já comprei? Entrar com meu e-mail</button>
+  </div>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<section class="screen" id="s-login">
+  <div class="pad">
+    <div class="logo-top"><span class="logo-mark">🎨</span> Orça<b>Pintor</b></div>
+    <h2>Entrar no app</h2>
+    <p class="hint">Use o mesmo e-mail que você usou na compra.</p>
+    <label>E-mail da compra<input id="lEmail" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@gmail.com"></label>
+    <p class="err" id="lErr"></p>
+    <button class="btn" id="btnLogin">ENTRAR</button>
+    <button class="link" data-back>Voltar</button>
+  </div>
+</section>
+
+<!-- ============ 6. APP COMPLETO ============ -->
+<section class="screen" id="s-app">
+  <header class="appbar">
+    <div class="logo-top sm"><span class="logo-mark">🎨</span> Orça<b>Pintor</b></div>
+    <span id="appUser" class="mini"></span>
+  </header>
+
+  <div class="tab" id="t-inicio">
+    <div class="pad">
+      <h2>Olá, <span id="iNome"></span> 👋</h2>
+      <div class="stats">
+        <div><small>Orçamentos no mês</small><b id="iQtd">0</b></div>
+        <div><small>Total orçado no mês</small><b id="iTotal">R$ 0</b></div>
+      </div>
+      <button class="btn big" id="btnNovo">+ NOVO ORÇAMENTO</button>
+      <h3 class="mt">Últimos orçamentos</h3>
+      <div id="iUltimos" class="list"></div>
+    </div>
+  </div>
+
+  <div class="tab" id="t-historico">
+    <div class="pad">
+      <h2>Orçamentos</h2>
+      <input id="hBusca" placeholder="Buscar por cliente">
+      <div id="hLista" class="list"></div>
+    </div>
+  </div>
+
+  <div class="tab" id="t-clientes">
+    <div class="pad">
+      <h2>Clientes</h2>
+      <div id="cLista" class="list"></div>
+    </div>
+  </div>
+
+  <div class="tab" id="t-precos">
+    <div class="pad">
+      <h2>Tabela de preços</h2>
+      <div class="card">
+        <h3>Forma de cobrança</h3>
+        <div class="choice" id="tModo">
+          <button data-v="m2" class="opt"><b>Por m²</b></button>
+          <button data-v="diaria" class="opt"><b>Por diária</b></button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Mão de obra por m² (R$)</h3>
+        <div class="grid2">
+          <label>Pintura<input inputmode="decimal" data-k="m2_pintura"></label>
+          <label>Massa<input inputmode="decimal" data-k="m2_massa"></label>
+          <label>Selador<input inputmode="decimal" data-k="m2_selador"></label>
+          <label>Textura<input inputmode="decimal" data-k="m2_textura"></label>
+          <label>Grafiato<input inputmode="decimal" data-k="m2_grafiato"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Diária</h3>
+        <div class="grid2">
+          <label>Sua diária (R$)<input inputmode="decimal" data-k="diaria"></label>
+          <label>Ajudante (R$/dia)<input inputmode="decimal" data-k="diaria_ajudante"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Material (R$)</h3>
+        <div class="grid2">
+          <label>Lata 18 L<input inputmode="decimal" data-k="preco_lata18"></label>
+          <label>Galão 3,6 L<input inputmode="decimal" data-k="preco_galao"></label>
+          <label>Massa (lata)<input inputmode="decimal" data-k="preco_massa"></label>
+          <label>Selador 18 L<input inputmode="decimal" data-k="preco_selador"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Rendimento e produtividade</h3>
+        <p class="hint">Valores de referência. Ajuste pro que você usa na prática.</p>
+        <div class="grid2">
+          <label>Tinta: m² por litro por demão<input inputmode="decimal" data-k="rend_tinta"></label>
+          <label>Massa: m² por lata<input inputmode="decimal" data-k="rend_massa"></label>
+          <label>Selador: m² por lata 18 L<input inputmode="decimal" data-k="rend_selador"></label>
+          <label>Pintura: m² por dia<input inputmode="decimal" data-k="prod_pintura"></label>
+          <label>Massa: m² por dia<input inputmode="decimal" data-k="prod_massa"></label>
+          <label>Selador: m² por dia<input inputmode="decimal" data-k="prod_selador"></label>
+          <label>Textura: m² por dia<input inputmode="decimal" data-k="prod_textura"></label>
+          <label>Grafiato: m² por dia<input inputmode="decimal" data-k="prod_grafiato"></label>
+          <label>Porta (m²)<input inputmode="decimal" data-k="area_porta"></label>
+          <label>Janela (m²)<input inputmode="decimal" data-k="area_janela"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Seus dados no PDF</h3>
+        <label>Nome / empresa<input data-k="nome"></label>
+        <label>WhatsApp<input type="tel" inputmode="tel" data-k="telefone" placeholder="(00) 00000-0000"></label>
+        <label>Logo
+          <input type="file" accept="image/*" id="tLogo">
+        </label>
+        <img id="tLogoPrev" class="logo-prev" alt="">
+        <label class="switch-row"><span>Sons e animações</span><input type="checkbox" data-k="sons"></label>
+      </div>
+      <p class="saved" id="tSaved">Salvo ✓</p>
+      <button class="link" id="btnInstalar">📲 Adicionar à tela inicial</button>
+      <button class="link danger" id="btnSair">Sair do app</button>
+    </div>
+  </div>
+
+  <div class="tab" id="t-tinta">
+    <div class="pad">
+      <h2>Calculadora de tinta</h2>
+      <div class="card">
+        <div class="grid2">
+          <label>Área (m²)<input inputmode="decimal" id="ctArea"></label>
+          <label>Demãos<input inputmode="numeric" id="ctDemaos" value="2"></label>
+        </div>
+      </div>
+      <div class="rows" id="ctRes"></div>
+    </div>
+  </div>
+
+  <nav class="tabbar">
+    <button data-tab="t-inicio" class="on"><span>🏠</span>Início</button>
+    <button data-tab="t-historico"><span>📋</span>Orçamentos</button>
+    <button data-tab="t-clientes"><span>👥</span>Clientes</button>
+    <button data-tab="t-tinta"><span>🪣</span>Tinta</button>
+    <button data-tab="t-precos"><span>⚙️</span>Preços</button>
+  </nav>
+</section>
+
+</div>
+
+<!-- PDF (impressão) -->
+<div id="pdf"></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
