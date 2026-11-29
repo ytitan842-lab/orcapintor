@@ -73,15 +73,15 @@ input[type=checkbox]{width:26px;height:26px;margin:0;accent-color:var(--laranja)
 /* abertura */
 .wall-anim{position:relative;margin:22px auto 4px;max-width:320px;border-radius:18px;background:#e9e4da;overflow:hidden;box-shadow:inset 0 0 0 6px #d4ccbe}
 .wall-anim svg{display:block;width:100%;height:auto}
-.st path{fill:none;stroke:url(#gTinta);stroke-width:42;stroke-dasharray:264;stroke-dashoffset:264}
-.st path.fio{stroke:#ffb06b;stroke-width:3;opacity:.55}
+.st path{fill:none;stroke:url(#gTinta);stroke-width:44;stroke-dasharray:236;stroke-dashoffset:236}
+.st path.fio{stroke:#ffb06b;stroke-width:3;opacity:.55;stroke-linecap:butt}
 .s1 path{animation:st1 5s ease-in-out infinite}.s2 path{animation:st2 5s ease-in-out infinite}.s3 path{animation:st3 5s ease-in-out infinite}
-@keyframes st1{0%,4%{stroke-dashoffset:264;opacity:1}26%,88%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes st2{0%,30%{stroke-dashoffset:264;opacity:1}52%,88%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
-@keyframes st3{0%,56%{stroke-dashoffset:264;opacity:1}78%,88%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes st1{0%,4%{stroke-dashoffset:236;opacity:1}26%,88%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes st2{0%,30%{stroke-dashoffset:236;opacity:1}52%,88%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes st3{0%,56%{stroke-dashoffset:236;opacity:1}78%,88%{stroke-dashoffset:0;opacity:1}97%,100%{stroke-dashoffset:0;opacity:0}}
 .brush{animation:brush 5s ease-in-out infinite}
-@keyframes brush{0%,4%{transform:translate(28px,82px)}26%{transform:translate(292px,82px)}30%{transform:translate(292px,126px)}52%{transform:translate(28px,126px)}56%{transform:translate(28px,170px)}78%{transform:translate(292px,170px)}88%{transform:translate(292px,170px)}100%{transform:translate(28px,82px)}}
-@media (prefers-reduced-motion:reduce){.st path{stroke-dashoffset:0;animation:none}.brush{animation:none;transform:translate(292px,170px)}}
+@keyframes brush{0%,4%{transform:translate(36px,70px)}26%{transform:translate(270px,70px)}30%{transform:translate(270px,116px)}52%{transform:translate(36px,116px)}56%{transform:translate(36px,162px)}78%{transform:translate(270px,162px)}88%{transform:translate(270px,162px)}100%{transform:translate(36px,70px)}}
+@media (prefers-reduced-motion:reduce){.st path{stroke-dashoffset:0;animation:none}.brush{animation:none;transform:translate(270px,162px)}}
 
 /* resultado */
 .medal{width:96px;height:96px;margin:6px auto 10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe08a,#ffb31a 60%,#d98a00);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(255,179,26,.25),0 8px 24px rgba(0,0,0,.35)}
