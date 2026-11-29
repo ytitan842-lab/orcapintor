@@ -241,6 +241,7 @@ function som(){
 /* ---------- funil: PDF bloqueado ---------- */
 $("#btnVerPdf").addEventListener("click",function(){
   save("op_free_used",true);
+  var fr=JSON.parse(JSON.stringify(atual));delete fr._foco;save("op_free_orc",{id:String(Date.now()),cliente:fr.cliente,data:hoje(),ts:Date.now(),area:res.area,total:res.total,dados:fr});
   $("#pdfFake").innerHTML='<h4>'+esc(cfg.nome||"Seu nome")+'</h4><p>Orçamento para '+esc(atual.cliente||"Cliente")+'</p><div class="l"></div><div class="l" style="width:70%"></div>'+
     '<p><b>Área:</b> '+fmt(res.area)+' m²</p><p><b>Prazo:</b> '+fmt(res.dias,res.dias%1?1:0)+' dias</p><div class="l"></div><div class="l" style="width:60%"></div><p style="font-size:18px"><b>Total: '+brl(res.total)+'</b></p><div class="l"></div>';
   show("s-paywall");
@@ -272,6 +273,7 @@ function entrarApp(){
   setModo(cfg.modo||"m2");
   if(cfg.logo){$("#tLogoPrev").src=cfg.logo;$("#tLogoPrev").style.display="block"}
   $("#appUser").textContent=auth?auth.email:"";
+  var fr=load("op_free_orc",null);if(fr){if(!orcs.some(function(o){return o.id===fr.id})){orcs.unshift(fr);save("op_orcs",orcs)}localStorage.removeItem("op_free_orc")}
   abrirTab("t-inicio");
 }
 function abrirTab(id){
