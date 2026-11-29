@@ -174,8 +174,8 @@ function calcular(o){
   r.material+=custoTinta;
   var tintaTxt=[];if(n18)tintaTxt.push(n18+(n18>1?" latas":" lata")+" 18 L");if(ng)tintaTxt.push(ng+(ng>1?" galões":" galão")+" 3,6 L");
   if(litros>0)r.itens.push({t:"Tinta ("+fmt(litros,1)+" L · "+tintaTxt.join(" + ")+")",v:custoTinta,mat:true});
-  if(o.servicos.indexOf("massa")>-1){var lm=Math.ceil(area/Math.max(1,num(cfg.rend_massa)));var cm=lm*num(cfg.preco_massa);r.material+=cm;r.itens.push({t:"Massa corrida ("+lm+(lm>1?" latas)":" lata)"),v:cm,mat:true})}
-  if(o.servicos.indexOf("selador")>-1){var ls=Math.ceil(area/Math.max(1,num(cfg.rend_selador)));var cs=ls*num(cfg.preco_selador);r.material+=cs;r.itens.push({t:"Selador ("+ls+(ls>1?" latas)":" lata)"),v:cs,mat:true})}
+  if(o.servicos.indexOf("massa")>-1){var lm=Math.ceil(area/Math.max(1,num(cfg.rend_massa)));var cm=lm*num(cfg.preco_massa);r.material+=cm;r.itens.push({t:"Massa corrida ("+lm+(lm>1?" latas)":" lata)"),v:cm,mat:true,np:!num(cfg.preco_massa)})}
+  if(o.servicos.indexOf("selador")>-1){var ls=Math.ceil(area/Math.max(1,num(cfg.rend_selador)));var cs=ls*num(cfg.preco_selador);r.material+=cs;r.itens.push({t:"Selador ("+ls+(ls>1?" latas)":" lata)"),v:cs,mat:true,np:!num(cfg.preco_selador)})}
   // prazo
   var diasExatos=o.servicos.reduce(function(t,s){return t+area/Math.max(1,num(cfg["prod_"+s]))},0);
   r.dias=area>0?Math.max(1,Math.ceil(diasExatos*2)/2):0;
@@ -186,7 +186,7 @@ function calcular(o){
     if(num(cfg.diaria_ajudante)>0){var aj=dCob*num(cfg.diaria_ajudante);mo+=aj;r.itens.push({t:"Ajudante ("+dCob+(dCob>1?" diárias":" diária")+")",v:aj})}
     r.maoObra=mo;
   }else{
-    o.servicos.forEach(function(s){var v=area*num(cfg["m2_"+s]);r.maoObra+=v;r.itens.push({t:SERV[s]+" ("+fmt(area)+" m² × "+brl(num(cfg["m2_"+s]))+")",v:v})});
+    o.servicos.forEach(function(s){var v=area*num(cfg["m2_"+s]);r.maoObra+=v;var pm=num(cfg["m2_"+s]);r.itens.push({t:SERV[s]+(pm?" ("+fmt(area)+" m² × "+brl(pm)+")":""),v:v,np:!pm})});
   }
   r.subtotal=r.maoObra+(o.clienteMaterial?0:r.material);
   var dPct=Math.min(100,Math.max(0,num(o.descPct))),dRs=Math.max(0,num(o.descRs));
@@ -210,7 +210,8 @@ function mostrarResultado(anim){
   $("#rTotalObs").textContent=atual.clienteMaterial?"Só mão de obra · o cliente compra o material":(res.desconto?("Já com desconto de "+brl(res.desconto)):"Mão de obra + material");
   var h='<div class="row"><span>Área a pintar</span><b>'+fmt(res.area)+' m²</b></div>'+
     '<div class="row"><span>Prazo estimado</span><b>'+fmt(res.dias,res.dias%1?1:0)+(res.dias>1?" dias":" dia")+'</b></div>';
-  res.itens.forEach(function(it){h+='<div class="row"><span>'+esc(it.t)+(it.mat&&atual.clienteMaterial?' <i>(cliente compra)</i>':'')+'</span><b>'+brl(it.v)+'</b></div>'});
+  var semPreco=[];
+  res.itens.forEach(function(it){if(it.np)semPreco.push(it.t.split(" (")[0]);h+='<div class="row"><span>'+esc(it.t)+(it.mat&&atual.clienteMaterial?' <i>(cliente compra)</i>':'')+'</span><b'+(it.np?' style="color:#ffa04d"':'')+'>'+(it.np?'sem preço':brl(it.v))+'</b></div>'});
   h+='<div class="row"><span>Mão de obra</span><b>'+brl(res.maoObra)+'</b></div>';
   h+='<div class="row"><span>Material</span><b>'+brl(res.material)+'</b></div>';
   if(res.desconto)h+='<div class="row"><span>Desconto</span><b>− '+brl(res.desconto)+'</b></div>';
@@ -223,6 +224,7 @@ function mostrarResultado(anim){
   $("#aClienteMaterial").checked=atual.clienteMaterial;$("#aDescPct").value=atual.descPct;$("#aDescRs").value=atual.descRs;
   $("#aValidade").value=atual.validade;$("#aObs").value=atual.obs;
   if($(".screen.on").id!=="s-resultado")show("s-resultado");
+  if(anim&&semPreco.length)setTimeout(function(){toast("Sem preço: "+semPreco.join(", ")+". Coloca o valor em Preços pra entrar no total.")},900);
   if(anim){var m=$("#medal");m.classList.remove("pop");void m.offsetWidth;m.classList.add("pop");som()}
 }
 ["aClienteMaterial","aDescPct","aDescRs","aValidade","aObs"].forEach(function(id){
@@ -243,7 +245,7 @@ $("#btnVerPdf").addEventListener("click",function(){
   save("op_free_used",true);
   var fr=JSON.parse(JSON.stringify(atual));delete fr._foco;save("op_free_orc",{id:String(Date.now()),cliente:fr.cliente,data:hoje(),ts:Date.now(),area:res.area,total:res.total,dados:fr});
   $("#pdfFake").innerHTML='<h4>'+esc(cfg.nome||"Seu nome")+'</h4><p>Orçamento para '+esc(atual.cliente||"Cliente")+'</p><div class="l"></div><div class="l" style="width:70%"></div>'+
-    '<p><b>Área:</b> '+fmt(res.area)+' m²</p><p><b>Prazo:</b> '+fmt(res.dias,res.dias%1?1:0)+' dias</p><div class="l"></div><div class="l" style="width:60%"></div><p style="font-size:18px"><b>Total: '+brl(res.total)+'</b></p><div class="l"></div>';
+    '<p><b>Área:</b> '+fmt(res.area)+' m²</p><p><b>Prazo:</b> '+fmt(res.dias,res.dias%1?1:0)+(res.dias>1?' dias':' dia')+'</p><div class="l"></div><div class="l" style="width:60%"></div><p style="font-size:18px"><b>Total: '+brl(res.total)+'</b></p><div class="l"></div>';
   show("s-paywall");
 });
 $("#planoVitalicio").href=CFG.checkoutVitalicio||"#";
@@ -331,7 +333,7 @@ function montarPdf(){
   var head='<div class="p-head"><div>'+(cfg.logo?'<img src="'+cfg.logo+'" alt="">':'<h1>'+esc(cfg.nome||"")+'</h1>')+'</div><div class="p-cont">'+(cfg.logo?'<b>'+esc(cfg.nome||"")+'</b><br>':'')+(cfg.telefone?'WhatsApp: '+esc(cfg.telefone)+'<br>':'')+'Data: '+hoje()+'</div></div>';
   var rows='<tr><td>Área a pintar</td><td>'+fmt(r.area)+' m²</td></tr><tr><td>Serviços</td><td>'+atual.servicos.map(function(s){return SERV[s]}).join(", ")+' · '+atual.demaos+(atual.demaos>1?" demãos":" demão")+'</td></tr><tr><td>Prazo estimado</td><td>'+fmt(r.dias,r.dias%1?1:0)+(r.dias>1?" dias":" dia")+'</td></tr>';
   var mo='',mat='';
-  r.itens.forEach(function(it){var l='<tr><td>'+esc(it.t)+'</td><td>'+(it.mat&&atual.clienteMaterial?'por conta do cliente':brl(it.v))+'</td></tr>';if(it.mat)mat+=l;else mo+=l});
+  r.itens.forEach(function(it){if(it.np&&!it.mat)return;var l='<tr><td>'+esc(it.t)+'</td><td>'+(it.mat&&atual.clienteMaterial?'por conta do cliente':(it.np?'a combinar':brl(it.v)))+'</td></tr>';if(it.mat)mat+=l;else mo+=l});
   var html=head+'<h2 class="p-title">Orçamento de pintura</h2><p><b>Cliente:</b> '+esc(atual.cliente||"-")+(atual.endereco?'<br><b>Local:</b> '+esc(atual.endereco):'')+'</p>'+
     '<table class="p-tab">'+rows+'</table><h3 class="p-title">Mão de obra</h3><table class="p-tab">'+mo+'</table>'+
     '<h3 class="p-title">Material'+(atual.clienteMaterial?' (o cliente compra)':'')+'</h3><table class="p-tab">'+mat+'</table>'+
