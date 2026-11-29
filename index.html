@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div id="app">
@@ -21,9 +21,24 @@
   <div class="pad center">
     <div class="logo-top"><span class="logo-mark">🎨</span> Orça<b>Pintor</b></div>
     <div class="wall-anim" aria-hidden="true">
-      <div class="paint"></div>
-      <div class="roller"><div class="roller-head"></div><div class="roller-stick"></div></div>
-      <div class="drop d1"></div><div class="drop d2"></div><div class="drop d3"></div>
+      <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+        <defs><linearGradient id="gTinta" x1="0" x2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ff9b45"/></linearGradient></defs>
+        <g class="strokes">
+          <g class="st s1"><path d="M28 72H292"/><path class="fio" d="M28 62H292"/><path class="fio" d="M28 82H292"/></g>
+          <g class="st s2"><path d="M292 116H28"/><path class="fio" d="M292 106H28"/><path class="fio" d="M292 126H28"/></g>
+          <g class="st s3"><path d="M28 160H292"/><path class="fio" d="M28 150H292"/><path class="fio" d="M28 170H292"/></g>
+        </g>
+        <g class="brush"><g transform="rotate(32) scale(.85)">
+          <path d="M-9 -128 Q0 -136 9 -128 L12 -62 H-12 Z" fill="#b5703a"/>
+          <path d="M-4 -126 Q0 -129 3 -126 L5 -66 H-3 Z" fill="#d18d52" opacity=".7"/>
+          <circle cx="0" cy="-118" r="3" fill="#7a4a24"/>
+          <rect x="-20" y="-64" width="40" height="20" rx="3" fill="#c9d3de"/>
+          <rect x="-20" y="-58" width="40" height="3" fill="#9aa6b3"/>
+          <path d="M-19 -45 H19 L18 -12 Q0 -2 -18 -12 Z" fill="#3b2a1e"/>
+          <path d="M-18 -18 Q0 -6 18 -18 L18 -12 Q0 2 -18 -12 Z" fill="#ff7a1a"/>
+          <path d="M-12 -44 V-14 M-4 -44 V-10 M4 -44 V-10 M12 -44 V-14" stroke="#5a4130" stroke-width="1.5"/>
+        </g></g>
+      </svg>
     </div>
     <h1>Orçamento de pintura pronto em <span class="hl">2 minutos</span></h1>
     <p class="lead">Mede a parede, coloca seus preços e o app calcula tinta, material, prazo e o valor pro cliente.</p>
@@ -365,7 +380,7 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
