@@ -480,3 +480,37 @@ body:has(#s-paywall.on),html:has(#s-paywall.on){background:#f4f1ea}
 .vendas .link{color:#4c5a68}
 .vendas .vad-t{color:#fff!important}
 .plan .price{white-space:nowrap}.plan#planoMensal .price{font-size:22px}
+
+/* ================= QUIZ / FUNIL EM TEMA CLARO ================= */
+body:not(.mode-app) .claro{--card:#ffffff;--linha:#e3dccf;--mut:#6b6252;--txt:#1d2733;--azul2:#ffffff;--laranja2:#d9650c;color:#1d2733;background:#f4f1ea}
+html:has(body:not(.mode-app) .claro.on),body:not(.mode-app):has(.claro.on){background:#f4f1ea}
+body:not(.mode-app) .claro input,body:not(.mode-app) .claro textarea{background:#fff;color:#1d2733}
+body:not(.mode-app) .claro input::placeholder,body:not(.mode-app) .claro textarea::placeholder{color:#a59b8a}
+body:not(.mode-app) .claro .progress{background:#e6dfd2}
+body:not(.mode-app) .claro .chip{background:#fff}
+body:not(.mode-app) .claro .wall-preview{background:#faf8f3}
+body:not(.mode-app) .claro .live{background:#fff;box-shadow:0 -4px 16px rgba(60,45,20,.08)}
+body:not(.mode-app) .claro .total-box{background:#fff;box-shadow:0 6px 20px rgba(255,122,26,.15)}
+body:not(.mode-app) .claro .regiao{background:#faf8f3}
+body:not(.mode-app) .claro .opt.on{background:#fff4e8}
+body:not(.mode-app) .claro .red{color:#d8342a}
+body:not(.mode-app) .claro .card,body:not(.mode-app) .claro .rows,body:not(.mode-app) .claro .parede,body:not(.mode-app) .claro .q-opt,body:not(.mode-app) .claro .dores li,body:not(.mode-app) .claro .checks li,body:not(.mode-app) .claro .gauge-card,body:not(.mode-app) .claro .passo,body:not(.mode-app) .claro .nv,body:not(.mode-app) .claro .opt{box-shadow:0 2px 10px rgba(60,45,20,.06)}
+body:not(.mode-app) .claro .sol-t,body:not(.mode-app) .claro .fluxo small,body:not(.mode-app) .claro .fluxo em{color:#15924a}
+body:not(.mode-app) .claro .solucao,body:not(.mode-app) .claro .boa{background:#ecfbf1;border-color:#9fe0b6}
+body:not(.mode-app) .claro .anel-bg{stroke:#e6dfd2}
+body:not(.mode-app) .claro .ck{border-color:#cfc6b6}
+body:not(.mode-app) .claro .checks li.vez{border-color:#1d2733}
+body:not(.mode-app) .claro .g-tempo{background:#f4f1ea}
+body:not(.mode-app) .claro #agulha path{fill:#1d2733}
+body:not(.mode-app) .claro .gauge circle:first-of-type{fill:#1d2733}body:not(.mode-app) .claro .gauge circle:last-of-type{fill:#fff}
+body:not(.mode-app) .claro .achados li{background:#fff8e6;border-color:#f3d48a}
+body:not(.mode-app) .claro .nv-bar{background:#e6dfd2}
+body:not(.mode-app) .claro .btn-voz{background:#1d2733;color:#fff}
+body:not(.mode-app) .claro .voz{background:#fff4e8;border-color:#f3c79c}
+body:not(.mode-app) .claro .ad figure{box-shadow:0 2px 10px rgba(60,45,20,.08)}
+body:not(.mode-app) .claro .logo-top{color:#1d2733}
+body:not(.mode-app) .claro .dores li i{background:#fde8e6}
+body:not(.mode-app) .claro .q-opt.sel{background:#fff1e3}
+body:not(.mode-app) .claro .gauge-card .g-lbl{color:#8a8070}
+body:not(.mode-app) .claro .lock{background:rgba(255,255,255,.55);color:#1d2733}
+body:not(.mode-app) .claro .minbox.ok{background:#ecfbf1}body:not(.mode-app) .claro .minbox.ruim{background:#fdeceb}
