@@ -7,7 +7,9 @@ var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
 var brl=function(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")};
 
 /* ---------- respostas ---------- */
+var UFS=[["AC","Acre","do"],["AL","Alagoas","de"],["AP","Amapá","do"],["AM","Amazonas","do"],["BA","Bahia","da"],["CE","Ceará","do"],["DF","Distrito Federal","do"],["ES","Espírito Santo","do"],["GO","Goiás","de"],["MA","Maranhão","do"],["MT","Mato Grosso","do"],["MS","Mato Grosso do Sul","do"],["MG","Minas Gerais","de"],["PA","Pará","do"],["PB","Paraíba","da"],["PR","Paraná","do"],["PE","Pernambuco","de"],["PI","Piauí","do"],["RJ","Rio de Janeiro","do"],["RN","Rio Grande do Norte","do"],["RS","Rio Grande do Sul","do"],["RO","Rondônia","de"],["RR","Roraima","de"],["SC","Santa Catarina","de"],["SP","São Paulo","de"],["SE","Sergipe","de"],["TO","Tocantins","do"]];
 var Q=[
+ {k:"uf",t:"Em que estado você trabalha?",grid:true,o:UFS.map(function(u){return [u[0],u[0],u[1]]})},
  {k:"como",t:"Como você faz seus orçamentos hoje?",o:[["cabeca","🧠","De cabeça"],["caderno","📒","Anoto no caderno"],["calc","📱","Na calculadora do celular"],["planilha","📊","Planilha ou outro app"]]},
  {k:"preco",t:"Quanto você cobra hoje pelo m² de pintura?",o:[["10","💵","Até R$ 10"],["13","💵","De R$ 10 a R$ 15"],["18","💵","De R$ 15 a R$ 20"],["25","💵","De R$ 20 a R$ 30"],["32","💵","Mais de R$ 30"],["diaria","📅","Cobro por diária"]]},
  {k:"reacao",t:"O que acontece quando você passa o preço?",o:[["facil","😎","Normalmente fecho"],["desconto","🤏","O cliente sempre pede desconto"],["medo","😟","Tenho medo de cobrar mais e perder a obra"],["some","👻","O cliente some e não responde"]]},
@@ -18,6 +20,12 @@ var R={},qi=0;
 try{R=JSON.parse(localStorage.getItem("op_quiz")||"{}")}catch(e){R={}}
 function txt(k){var q=Q.filter(function(x){return x.k===k})[0];if(!q)return"";var o=q.o.filter(function(x){return x[0]===R[k]})[0];return o?o[2]:""}
 
+function estado(){var u=UFS.filter(function(x){return x[0]===R.uf})[0];return u?{sigla:u[0],nome:u[1],prep:u[2]}:null}
+function personalizar(){var e=estado();
+  var selo=$("#s-diag .selo");if(selo)selo.textContent="SEU DIAGNÓSTICO"+(e?" · "+e.nome.toUpperCase():"");
+  var fx=$(".topo-faixa");if(fx)fx.textContent=e?("PINTOR "+e.prep.toUpperCase()+" "+e.nome.toUpperCase()+", PARE DE COBRAR NO CHUTE"):"PINTOR, PARE DE COBRAR NO CHUTE";
+}
+personalizar();
 /* ---------- 1. dores ---------- */
 var dorObs=new MutationObserver(function(){if($("#s-dores").classList.contains("on"))animarDores()});
 dorObs.observe($("#s-dores"),{attributes:true,attributeFilter:["class"]});
@@ -30,9 +38,9 @@ $("#btnDoresOk").addEventListener("click",function(){qi=0;renderQ();go("s-quiz")
 /* ---------- 2. quiz ---------- */
 function renderQ(){
   var q=Q[qi];$("#qStep").textContent="Pergunta "+(qi+1)+" de "+Q.length;$("#qBar").style.width=(12+((qi)/Q.length)*68)+"%";
-  $("#qTitulo").textContent=q.t;var box=$("#qOpts");box.innerHTML="";
+  $("#qTitulo").textContent=q.t;var box=$("#qOpts");box.innerHTML="";box.classList.toggle("q-uf",!!q.grid);
   q.o.forEach(function(o,i){var b=document.createElement("button");b.className="q-opt";b.style.animationDelay=(i*0.06)+"s";
-    b.innerHTML='<i>'+o[1]+'</i><span>'+o[2]+'</span>';if(R[q.k]===o[0])b.classList.add("sel");
+    b.innerHTML=q.grid?('<b>'+o[1]+'</b><small>'+o[2]+'</small>'):('<i>'+o[1]+'</i><span>'+o[2]+'</span>');if(q.grid)b.style.animationDelay=(i*0.015)+"s";if(R[q.k]===o[0])b.classList.add("sel");
     b.addEventListener("click",function(){R[q.k]=o[0];try{localStorage.setItem("op_quiz",JSON.stringify(R))}catch(e){}
       $$(".q-opt",box).forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");
       setTimeout(function(){if(qi<Q.length-1){qi++;renderQ()}else analisar()},280)});
@@ -44,7 +52,7 @@ $("#qVoltar").addEventListener("click",function(){if(qi>0){qi--;renderQ()}else g
 var analisando=false;
 async function analisar(){
   if(analisando)return;analisando=true;go("s-analise");
-  var itens=[["Analisando como você faz seus orçamentos",txt("como")],["Conferindo quanto você cobra",txt("preco")],["Verificando o que acontece quando você passa o preço",txt("reacao")],["Medindo o tempo que você gasta em cada orçamento",txt("tempo")],["Checando o risco de esquecer material",txt("esqueceu")]];
+  var itens=[["Conferindo onde você trabalha",txt("uf")],["Analisando como você faz seus orçamentos",txt("como")],["Conferindo quanto você cobra",txt("preco")],["Verificando o que acontece quando você passa o preço",txt("reacao")],["Medindo o tempo que você gasta em cada orçamento",txt("tempo")],["Checando o risco de esquecer material",txt("esqueceu")]];
   var ul=$("#checks");ul.innerHTML=itens.map(function(it){return '<li><span class="ck"></span><div><b>'+it[0]+'</b><small>Você respondeu: “'+it[1]+'”</small></div></li>'}).join("");
   var lis=$$("li",ul),fg=$("#anelFg"),pct=$("#anelPct"),C=2*Math.PI*50;fg.style.strokeDasharray=C;
   var p=0,dur=6200,t0=performance.now();
@@ -54,7 +62,7 @@ async function analisar(){
 }
 
 /* ---------- 4. diagnóstico ---------- */
-function diagnostico(){
+function diagnostico(){personalizar();
   var pts=({cabeca:3,caderno:2,calc:2,planilha:0})[R.como]||0;
   pts+=({medo:2,desconto:2,some:1,facil:0})[R.reacao]||0;
   pts+=({"5":0,"15":1,"30":2,"60":3,dia:3})[R.tempo]||0;
