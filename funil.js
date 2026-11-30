@@ -33,7 +33,8 @@ function animarDores(){
   $$("#s-dores .dores li").forEach(function(li,i){li.classList.remove("in");void li.offsetWidth;li.style.animationDelay=(0.35+i*0.28)+"s";li.classList.add("in")});
   var s=$("#s-dores .solucao");s.classList.remove("in");void s.offsetWidth;s.classList.add("in");
 }
-$("#btnDoresOk").addEventListener("click",function(){qi=0;renderQ();go("s-quiz")});
+$("#btnComecar").addEventListener("click",function(){qi=0;renderQ();go("s-quiz")});
+$("#btnDoresOk").addEventListener("click",function(){analisar()});
 
 /* ---------- 2. quiz ---------- */
 function renderQ(){
@@ -43,10 +44,10 @@ function renderQ(){
     b.innerHTML=q.grid?('<b>'+o[1]+'</b><small>'+o[2]+'</small>'):('<i>'+o[1]+'</i><span>'+o[2]+'</span>');if(q.grid)b.style.animationDelay=(i*0.015)+"s";if(R[q.k]===o[0])b.classList.add("sel");
     b.addEventListener("click",function(){R[q.k]=o[0];try{localStorage.setItem("op_quiz",JSON.stringify(R))}catch(e){}
       $$(".q-opt",box).forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");
-      setTimeout(function(){if(qi<Q.length-1){qi++;renderQ()}else analisar()},280)});
+      setTimeout(function(){if(qi<Q.length-1){qi++;renderQ()}else go("s-dores")},280)});
     box.appendChild(b)});
 }
-$("#qVoltar").addEventListener("click",function(){if(qi>0){qi--;renderQ()}else go("s-dores")});
+$("#qVoltar").addEventListener("click",function(){if(qi>0){qi--;renderQ()}else go("s-abertura")});
 
 /* ---------- 3. analisando ---------- */
 var analisando=false;

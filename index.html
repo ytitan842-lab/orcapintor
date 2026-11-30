@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <div id="app">
@@ -49,7 +49,7 @@
     </div>
     <h1>Pare de fazer orçamento <span class="hl">no chute</span></h1>
     <p class="lead">Responda 5 perguntas rápidas e descubra se você está cobrando menos do que devia.</p>
-    <button class="btn big" data-go="s-dores">DESCOBRIR SE ESTOU PERDENDO DINHEIRO</button>
+    <button class="btn big" id="btnComecar">DESCOBRIR SE ESTOU PERDENDO DINHEIRO</button>
     <p class="mini">Teste grátis · leva 1 minuto · sem cadastro</p>
     <button class="link" id="btnJaComprei">Já comprei? Entrar no app</button>
   </div>
@@ -59,7 +59,7 @@
 <!-- ============ 1b. DORES ============ -->
 <section class="screen fn" id="s-dores">
   <div class="pad">
-    <div class="progress"><i style="width:12%"></i></div>
+    <div class="progress"><i style="width:76%"></i></div>
     <h2 class="fn-h">Você pode estar <span class="red">perdendo dinheiro</span> em cada obra</h2>
     <div class="dor-foto">
       <img src="img/dor.webp" alt="" onerror="this.remove()">
@@ -79,7 +79,7 @@
       <p>O <b>OrçaPintor</b> monta o orçamento com os <b>seus preços</b>. Você só fala as medidas.</p>
       <div class="fluxo"><div><i>🎤</i><small>Fala</small></div><em>→</em><div><i>📄</i><small>Monta</small></div><em>→</em><div><i>🤝</i><small>Fecha</small></div></div>
     </div>
-    <button class="btn verde" id="btnDoresOk">QUERO VER COMO FUNCIONA</button>
+    <button class="btn verde" id="btnDoresOk">VER MEU DIAGNÓSTICO</button>
   </div>
 </section>
 
@@ -759,9 +759,9 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=16"></script>
-<script src="voz.js?v=16"></script>
-<script src="app.js?v=16"></script>
-<script src="funil.js?v=16"></script>
+<script src="config.js?v=17"></script>
+<script src="voz.js?v=17"></script>
+<script src="app.js?v=17"></script>
+<script src="funil.js?v=17"></script>
 </body>
 </html>
