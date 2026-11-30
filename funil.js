@@ -46,7 +46,7 @@ function renderQ(){
   $("#qTitulo").textContent=q.t;var box=$("#qOpts");box.innerHTML="";box.classList.toggle("q-uf",!!q.grid);
   q.o.forEach(function(o,i){var b=document.createElement("button");b.className="q-opt";b.style.animationDelay=(i*0.06)+"s";
     b.innerHTML=q.grid?('<b>'+o[1]+'</b><small>'+o[2]+'</small>'):('<i>'+o[1]+'</i><span>'+o[2]+'</span>');if(q.grid)b.style.animationDelay=(i*0.015)+"s";if(R[q.k]===o[0])b.classList.add("sel");
-    b.addEventListener("click",function(){R[q.k]=o[0];try{localStorage.setItem("op_quiz",JSON.stringify(R))}catch(e){}
+    b.addEventListener("click",function(){R[q.k]=o[0];try{localStorage.setItem("op_quiz",JSON.stringify(R))}catch(e){}personalizar();
       $$(".q-opt",box).forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");
       setTimeout(function(){if(qi<Q.length-1){qi++;renderQ()}else go("s-dores")},280)});
     box.appendChild(b)});
@@ -181,6 +181,6 @@ var ioV=("IntersectionObserver" in window)?new IntersectionObserver(function(es)
   if(e.target.classList.contains("v-sec")&&e.isIntersecting)e.target.classList.add("vis");
 })},{threshold:0.2}):null;
 if(ioV)$$(".v-faz,#pwOferta,.v-hero,.vendas .v-sec").forEach(function(el){ioV.observe(el)});
-new MutationObserver(function(){if($("#s-paywall").classList.contains("on")){heroFala();if(!ioV)$$(".vendas .v-sec").forEach(function(s){s.classList.add("vis")})}}).observe($("#s-paywall"),{attributes:true,attributeFilter:["class"]});
+new MutationObserver(function(){if($("#s-paywall").classList.contains("on")){personalizar();heroFala();if(!ioV)$$(".vendas .v-sec").forEach(function(s){s.classList.add("vis")})}}).observe($("#s-paywall"),{attributes:true,attributeFilter:["class"]});
 
 })();
