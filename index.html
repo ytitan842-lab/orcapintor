@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <div id="app">
@@ -49,9 +49,163 @@
     </div>
     <h1>Pare de fazer orçamento <span class="hl">no chute</span></h1>
     <p class="lead">Mede a parede, coloca seus preços e o app calcula tinta, material, prazo e o valor pro cliente.</p>
-    <button class="btn big" data-go="s-perfil">FAZER MEU ORÇAMENTO GRÁTIS</button>
+    <button class="btn big" data-go="s-dores">FAZER MEU ORÇAMENTO GRÁTIS</button>
     <p class="mini">Sem cadastro · funciona no celular</p>
     <button class="link" id="btnJaComprei">Já comprei? Entrar no app</button>
+  </div>
+</section>
+
+
+<!-- ============ 1b. DORES ============ -->
+<section class="screen fn" id="s-dores">
+  <div class="pad">
+    <div class="progress"><i style="width:12%"></i></div>
+    <h2 class="fn-h">Você pode estar <span class="red">perdendo dinheiro</span> em cada obra</h2>
+    <div class="dor-foto">
+      <img src="img/dor.webp" alt="" onerror="this.remove()">
+      <div class="giz" aria-hidden="true"><span>25 m² × R$ ?</span><span>+ tinta? massa?</span><span>= ???</span></div>
+      <p class="dor-leg">Cobrando de cabeça, <b>cada orçamento é um chute.</b> Às vezes você trabalha de graça e nem percebe.</p>
+    </div>
+    <p class="fn-cap">QUEM COBRA DE CABEÇA:</p>
+    <ul class="dores">
+      <li><i>🪣</i><div><b>Esquece a tinta e a massa</b><small>e paga do próprio bolso</small></div></li>
+      <li><i>📉</i><div><b>Não sabe o mínimo</b><small>e cobra abaixo do que devia</small></div></li>
+      <li><i>⏳</i><div><b>Demora pra mandar</b><small>e o cliente fecha com outro</small></div></li>
+      <li><i>📝</i><div><b>Manda no papel ou no áudio</b><small>e parece amador</small></div></li>
+      <li><i>💸</i><div><b>Dá desconto no chute</b><small>e trabalha no prejuízo</small></div></li>
+    </ul>
+    <div class="solucao">
+      <p class="sol-t">✅ Agora existe um jeito fácil</p>
+      <p>O <b>OrçaPintor</b> monta o orçamento com os <b>seus preços</b>. Você só fala as medidas.</p>
+      <div class="fluxo"><div><i>🎤</i><small>Fala</small></div><em>→</em><div><i>📄</i><small>Monta</small></div><em>→</em><div><i>🤝</i><small>Fecha</small></div></div>
+    </div>
+    <button class="btn verde" id="btnDoresOk">QUERO VER COMO FUNCIONA</button>
+  </div>
+</section>
+
+<!-- ============ 1c. QUIZ ============ -->
+<section class="screen fn" id="s-quiz">
+  <div class="pad">
+    <div class="progress"><i id="qBar" style="width:20%"></i></div>
+    <p class="step" id="qStep">Pergunta 1 de 5</p>
+    <h2 id="qTitulo"></h2>
+    <div class="q-opts" id="qOpts"></div>
+    <button class="link" id="qVoltar">Voltar</button>
+  </div>
+</section>
+
+<!-- ============ 1d. ANALISANDO ============ -->
+<section class="screen fn" id="s-analise">
+  <div class="pad">
+    <div class="progress"><i style="width:80%"></i></div>
+    <h2 class="fn-h center">Analisando suas respostas…</h2>
+    <div class="anel"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="anel-bg"/><circle cx="60" cy="60" r="50" class="anel-fg" id="anelFg"/></svg><b id="anelPct">0%</b></div>
+    <ul class="checks" id="checks"></ul>
+  </div>
+</section>
+
+<!-- ============ 1e. DIAGNÓSTICO ============ -->
+<section class="screen fn" id="s-diag">
+  <div class="pad">
+    <div class="progress"><i style="width:90%"></i></div>
+    <p class="center"><span class="selo">SEU DIAGNÓSTICO</span></p>
+    <h2 class="fn-h center">Você pode estar <span class="red">deixando dinheiro na mesa</span></h2>
+    <div class="gauge-card">
+      <svg viewBox="0 0 200 116" class="gauge">
+        <path d="M20 100 A80 80 0 0 1 66 28" class="g1"/><path d="M70 26 A80 80 0 0 1 130 26" class="g2"/><path d="M134 28 A80 80 0 0 1 180 100" class="g3"/>
+        <g id="agulha" style="transform:rotate(-90deg)"><path d="M97 100 L100 34 L103 100 Z" fill="#f3f7fc"/></g>
+        <circle cx="100" cy="100" r="9" fill="#f3f7fc"/><circle cx="100" cy="100" r="4" fill="#0f2a47"/>
+      </svg>
+      <p class="g-lbl">RISCO DE PREJUÍZO</p>
+      <p class="g-nivel" id="gNivel">—</p>
+      <p class="g-tempo" id="gTempo"></p>
+    </div>
+    <p class="fn-cap">O QUE ENCONTRAMOS:</p>
+    <ul class="achados" id="achados"></ul>
+    <div class="conta-card" id="contaCard"></div>
+    <div class="boa">
+      <p class="sol-t">👍 A boa notícia</p>
+      <p>O <b>OrçaPintor</b> faz essa conta por você. É só falar as medidas: em <b>2 minutos</b> o orçamento sai pronto, com tinta, prazo e o valor certo, em PDF.</p>
+    </div>
+    <button class="btn verde" id="btnDiagOk">VER COMO RESOLVER</button>
+  </div>
+</section>
+
+<!-- ============ 1f. COMO FUNCIONA (demo animada) ============ -->
+<section class="screen fn" id="s-demo">
+  <div class="pad">
+    <div class="progress"><i style="width:100%"></i></div>
+    <h2 class="fn-h center">Veja como é fácil usar o <span class="marca">OrçaPintor</span></h2>
+
+    <div class="passo" data-demo="1">
+      <p class="p-num"><b>1</b><span>PASSO 1 DE 4</span></p>
+      <h3>Fala a obra</h3><p class="p-sub">Toca no microfone e fala as medidas. O app escreve o que ouviu.</p>
+      <div class="cel"><div class="tela">
+        <div class="t-top">FALAR AS MEDIDAS <span>✕</span></div>
+        <div class="t-dica">Fale assim: "duas paredes de 4 por 2 e 70, uma porta, com massa"</div>
+        <div class="d1-mic"><span class="mic-b">🎤</span><small class="d1-st">Toque e fale</small><small class="d1-tm">0:00</small></div>
+        <div class="onda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="t-ouvi"><small>O QUE EU OUVI</small><p class="d1-txt"></p></div>
+        <div class="t-btn d1-btn">Montar orçamento</div>
+      </div></div>
+    </div>
+
+    <div class="passo" data-demo="2">
+      <p class="p-num"><b>2</b><span>PASSO 2 DE 4</span></p>
+      <h3>O app calcula tudo</h3><p class="p-sub">Área, quantas latas de tinta, massa, prazo e mão de obra. Você confere antes.</p>
+      <div class="cel"><div class="tela">
+        <div class="t-top">ORÇAMENTO PRONTO <span>✕</span></div>
+        <div class="d2-l"><small>Cliente</small><b>Dona Maria</b></div>
+        <div class="d2-l"><small>Área a pintar</small><b>19,92 m²</b></div>
+        <div class="d2-l"><small>Tinta (2 demãos)</small><b>1 galão 3,6 L</b></div>
+        <div class="d2-l"><small>Massa corrida</small><b>1 lata</b></div>
+        <div class="d2-l"><small>Prazo</small><b>1 dia</b></div>
+        <div class="d2-tot"><small>Valor pro cliente</small><b class="d2-v">R$ 0</b></div>
+      </div></div>
+    </div>
+
+    <div class="passo" data-demo="3">
+      <p class="p-num"><b>3</b><span>PASSO 3 DE 4</span></p>
+      <h3>Ajusta do seu jeito</h3><p class="p-sub">Dá desconto ou deixa o cliente comprar o material. O total muda na hora.</p>
+      <div class="cel"><div class="tela">
+        <div class="t-top">AJUSTES <span>✕</span></div>
+        <div class="d3-row"><span>Cliente compra o material</span><i class="sw d3-sw"></i></div>
+        <div class="d3-row"><span>Desconto</span><b class="d3-desc">0%</b></div>
+        <div class="d3-bar"><i class="d3-fill"></i></div>
+        <div class="d2-tot dark"><small>Total</small><b class="d3-v">R$ 648</b></div>
+        <div class="t-btn on">Gerar PDF</div>
+      </div></div>
+    </div>
+
+    <div class="passo" data-demo="4">
+      <p class="p-num"><b>4</b><span>PASSO 4 DE 4</span></p>
+      <h3>Manda o PDF no WhatsApp</h3><p class="p-sub">Com seu nome e sua logo. O cliente vê um orçamento de profissional.</p>
+      <div class="cel"><div class="tela zap">
+        <div class="d4-pdf">
+          <div class="pdf-h"><b>João Pinturas</b><small>Orçamento nº 0031</small></div>
+          <div class="pdf-l"><span>Cliente</span><span>Dona Maria</span></div>
+          <div class="pdf-l"><span>Pintura + massa · 19,92 m²</span><span>R$ 458</span></div>
+          <div class="pdf-l"><span>Material</span><span>R$ 190</span></div>
+          <div class="pdf-tot"><span>TOTAL</span><b>R$ 648</b></div>
+          <div class="t-btn zapb">Enviar no WhatsApp</div>
+        </div>
+        <div class="d4-chat">
+          <div class="z-top"><i>👩</i><b>Dona Maria</b><small class="z-st">online</small></div>
+          <div class="z-msgs">
+            <div class="z eu z-arq">📄 Orcamento-0031.pdf<small>1 página · PDF</small></div>
+            <div class="z eu">Bom dia, Dona Maria! Segue o orçamento detalhado 😊</div>
+            <div class="z ela z-dig"><i></i><i></i><i></i></div>
+            <div class="z ela z-r1">Nossa, ficou muito profissional! 👏</div>
+            <div class="z ela z-r2">Pode começar segunda?</div>
+          </div>
+          <div class="fechado">✓ FECHADO</div>
+        </div>
+      </div></div>
+    </div>
+
+    <p class="center fn-pg"><b>Seu 1º orçamento é grátis.</b> Faz agora com as suas medidas reais.</p>
+    <button class="btn verde" id="btnDemoOk">FAZER MEU ORÇAMENTO GRÁTIS →</button>
+    <p class="fn-nota">Os passos acima são uma demonstração. O orçamento usa só os preços que você colocar. Este produto não pertence ao Facebook nem é endossado pelo Facebook.</p>
   </div>
 </section>
 
@@ -411,8 +565,9 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=10"></script>
-<script src="voz.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="config.js?v=11"></script>
+<script src="voz.js?v=11"></script>
+<script src="app.js?v=11"></script>
+<script src="funil.js?v=11"></script>
 </body>
 </html>

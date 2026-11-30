@@ -45,6 +45,7 @@ function show(id,noPush){
   window.scrollTo(0,0);
 }
 function back(){var id=stack.pop();if(id)show(id,true)}
+window.OPshow=show;
 $$("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.getAttribute("data-go"))})});
 $$("[data-back]").forEach(function(b){b.addEventListener("click",back)});
 
