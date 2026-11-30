@@ -158,3 +158,21 @@ body:not(.mode-app) .app-only{display:none}
   .p-obs{margin-top:12px;font-size:10.5pt;color:#4b5a6b}
   .p-foot{margin-top:28px;font-size:9pt;color:#7b8a9b;text-align:center}
 }
+
+/* ---------- voz ---------- */
+.voz{margin:14px 0 6px;padding:14px;border:1.5px dashed var(--linha);border-radius:16px;background:rgba(255,122,26,.06)}
+.btn-voz{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:14px;padding:14px;background:var(--azul3);color:var(--txt);font:inherit;font-weight:900;font-size:16px;cursor:pointer}
+.btn-voz .mic{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--laranja);font-size:20px}
+.btn-voz.on{background:var(--laranja);color:#1b0d00}
+.btn-voz.on .mic{background:#fff;animation:pulsoVoz 1s ease-in-out infinite}
+@keyframes pulsoVoz{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}50%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.voz-ex{margin:8px 2px 0;font-size:13px;color:var(--mut)}
+.voz-txt{margin:8px 2px 0;font-size:14px;color:var(--txt);font-style:italic;min-height:0}
+.voz-txt:empty{display:none}
+.preenchido{animation:preencheu 1.6s ease-out}
+@keyframes preencheu{0%{box-shadow:0 0 0 3px var(--laranja);background:rgba(255,122,26,.25)}100%{box-shadow:0 0 0 0 transparent}}
+.voz-modal{position:fixed;inset:0;z-index:60;background:rgba(5,15,28,.75);display:grid;place-items:center;padding:18px}
+.voz-modal[hidden]{display:none}
+.voz-box{width:100%;max-width:420px;background:var(--card);border:1px solid var(--linha);border-radius:18px;padding:18px}
+.voz-box textarea{width:100%;margin-top:8px}
+@media print{.voz,.voz-modal{display:none!important}}

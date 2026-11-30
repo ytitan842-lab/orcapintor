@@ -1,5 +1,5 @@
-const C="orcapintor-v9";
-const F=["./","index.html","style.css?v=9","app.js?v=9","config.js?v=9","manifest.json","icon.svg"];
+const C="orcapintor-v10";
+const F=["./","index.html","style.css?v=10","app.js?v=10","config.js?v=10","voz.js?v=10","manifest.json","icon.svg"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request)))});

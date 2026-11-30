@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <div id="app">
@@ -80,6 +80,11 @@
     <p class="step">Passo 2 de 4</p>
     <h2>Seus preços</h2>
     <p class="hint">O orçamento usa só os valores que você colocar aqui. Dá pra mudar depois.</p>
+    <div class="voz" data-voz="precos">
+      <button class="btn-voz" type="button"><span class="mic" aria-hidden="true">🎤</span><span class="lbl">Falar meus preços</span></button>
+      <p class="voz-ex">Ex.: "pintura 15 reais o metro, lata 420, galão 110, massa 80"</p>
+      <p class="voz-txt" aria-live="polite"></p>
+    </div>
 
     <div id="boxM2" class="card">
       <h3>Mão de obra por m²</h3>
@@ -127,6 +132,11 @@
     <div class="progress funnel-only"><i style="width:75%"></i></div>
     <p class="step funnel-only">Passo 3 de 4</p>
     <h2>Medidas do serviço</h2>
+    <div class="voz" data-voz="medidas">
+      <button class="btn-voz" type="button"><span class="mic" aria-hidden="true">🎤</span><span class="lbl">Falar as medidas</span></button>
+      <p class="voz-ex">Ex.: "duas paredes de 4 por 2 e 70, uma porta, uma janela, com massa"</p>
+      <p class="voz-txt" aria-live="polite"></p>
+    </div>
     <label>Nome do cliente
       <input id="mCliente" placeholder="Ex.: Dona Maria">
     </label>
@@ -293,6 +303,11 @@
   <div class="tab" id="t-precos">
     <div class="pad">
       <h2>Tabela de preços</h2>
+      <div class="voz" data-voz="precos">
+      <button class="btn-voz" type="button"><span class="mic" aria-hidden="true">🎤</span><span class="lbl">Falar meus preços</span></button>
+      <p class="voz-ex">Ex.: "pintura 15 reais o metro, lata 420, galão 110, massa 80"</p>
+      <p class="voz-txt" aria-live="polite"></p>
+    </div>
       <div class="card">
         <h3>Forma de cobrança</h3>
         <div class="choice" id="tModo">
@@ -385,9 +400,19 @@
 <!-- PDF (impressão) -->
 <div id="pdf"></div>
 
+<div class="voz-modal" id="vozModal" hidden>
+  <div class="voz-box">
+    <h3>Fale pelo teclado</h3>
+    <p class="hint">Toque na caixa abaixo, aperte o <b>🎤 do teclado</b> e fale. Depois toque em <b>Usar</b>.</p>
+    <textarea id="vozTexto" rows="4" placeholder=""></textarea>
+    <button class="btn" id="vozUsar" type="button">USAR</button>
+    <button class="link" id="vozCancelar" type="button">Cancelar</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="config.js?v=10"></script>
+<script src="voz.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

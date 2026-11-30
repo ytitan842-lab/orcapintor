@@ -385,6 +385,59 @@ $("#btnInstalar").addEventListener("click",function(){
 $("#btnSair").addEventListener("click",function(){if(confirm("Sair do app neste celular?")){localStorage.removeItem("op_auth");auth=null;document.body.classList.remove("mode-app");stack=[];show("s-abertura",true)}});
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 
+
+/* ---------- voz: falar medidas e preços ---------- */
+var CAMPO_NOME={m2_pintura:"pintura/m²",m2_massa:"massa/m²",m2_selador:"selador/m²",m2_textura:"textura/m²",m2_grafiato:"grafiato/m²",diaria:"diária",diaria_ajudante:"ajudante",prod_pintura:"m² por dia",preco_lata18:"lata 18 L",preco_galao:"galão",preco_massa:"massa (lata)",preco_selador:"selador (lata)",regiao_m2:"região"};
+function vnum(v){return String(Math.round(v*100)/100).replace(".",",")}
+function piscar(el){if(!el)return;el.classList.remove("preenchido");void el.offsetWidth;el.classList.add("preenchido")}
+function aplicarPrecos(texto,box){
+  var r=window.OPVoz.parsePrecos(texto),ks=Object.keys(r);
+  if(!ks.length){toast("Não peguei nenhum preço. Tenta: \"pintura 15 reais o metro, lata 420\"");return}
+  ks.forEach(function(k){cfg[k]=vnum(r[k])});saveCfg();
+  $$("[data-k]").forEach(function(el){var k=el.getAttribute("data-k");if(k in r){el.value=cfg[k];piscar(el)}});
+  toast("Preenchi: "+ks.map(function(k){return CAMPO_NOME[k]+" "+cfg[k]}).join(" · "));
+}
+function aplicarMedidas(texto){
+  var r=window.OPVoz.parseMedidas(texto),feito=[];
+  if(r.paredes.length){
+    var vazias=atual.paredes.every(function(p){return !num(p.l)&&!num(p.a)});
+    atual.paredes=vazias?r.paredes:atual.paredes.concat(r.paredes);
+    feito.push(r.paredes.length+(r.paredes.length>1?" paredes":" parede"));
+  }
+  if(r.portas!==null){atual.portas=r.portas;feito.push(r.portas+(r.portas===1?" porta":" portas"))}
+  if(r.janelas!==null){atual.janelas=r.janelas;feito.push(r.janelas+(r.janelas===1?" janela":" janelas"))}
+  if(r.demaos!==null){atual.demaos=r.demaos;feito.push(r.demaos+(r.demaos>1?" demãos":" demão"))}
+  r.servicos.forEach(function(sv){if(atual.servicos.indexOf(sv)<0)atual.servicos.push(sv)});
+  if(r.servicos.length)feito.push(r.servicos.map(function(x){return SERV[x]}).join(", "));
+  if(r.cliente){atual.cliente=r.cliente;feito.push("cliente "+r.cliente)}
+  if(!feito.length){toast("Não entendi as medidas. Tenta: \"parede de 4 por 2 e 70, uma porta\"");return}
+  preencherMedidas();atualizarArea();
+  $$("#paredes input,#mPortas,#mJanelas,#mDemaos,#mCliente").forEach(piscar);
+  toast("Entendi: "+feito.join(" · "));
+}
+var vozAtiva=null,vozCallback=null;
+function abrirModalVoz(cb){vozCallback=cb;$("#vozTexto").value="";$("#vozModal").hidden=false;setTimeout(function(){$("#vozTexto").focus()},80)}
+$("#vozUsar").addEventListener("click",function(){var t=$("#vozTexto").value.trim();$("#vozModal").hidden=true;if(t&&vozCallback)vozCallback(t)});
+$("#vozCancelar").addEventListener("click",function(){$("#vozModal").hidden=true});
+$$(".voz").forEach(function(box){
+  var tipo=box.getAttribute("data-voz"),btn=$(".btn-voz",box),lbl=$(".lbl",box),txt=$(".voz-txt",box),lblOrig=lbl.textContent;
+  function aplicar(t){txt.textContent="“"+t+"”";if(tipo==="medidas")aplicarMedidas(t);else aplicarPrecos(t,box)}
+  function reset(){btn.classList.remove("on");lbl.textContent=lblOrig;vozAtiva=null}
+  btn.addEventListener("click",function(){
+    if(vozAtiva){vozAtiva.parar();return}
+    if(!window.OPVoz||!window.OPVoz.suporta()){abrirModalVoz(aplicar);return}
+    btn.classList.add("on");lbl.textContent="Ouvindo… pode falar";txt.textContent="";
+    vozAtiva=window.OPVoz.ouvir({
+      onParcial:function(t){txt.textContent=t;lbl.textContent="Ouvindo… toque pra terminar"},
+      onFim:function(t){reset();if(t)aplicar(t);else toast("Não ouvi nada. Toca no 🎤 e fala de novo")},
+      onErro:function(e){reset();
+        if(e==="not-allowed"||e==="service-not-allowed")toast("Libera o microfone pro site nas configurações do navegador");
+        abrirModalVoz(aplicar)}
+    });
+    if(!vozAtiva)reset();
+  });
+});
+
 /* ---------- início ---------- */
 if(cfg.nome)$("#pNome").value=cfg.nome;
 if(cfg.modo)setModo(cfg.modo);
