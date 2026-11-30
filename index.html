@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <div id="app">
@@ -336,6 +336,18 @@
       <label>Demãos de tinta<input inputmode="numeric" id="mDemaos" value="2" min="1" max="4"></label>
     </div>
 
+    <div class="card">
+      <h3>Dificuldade da obra <small>(opcional)</small></h3>
+      <p class="hint" style="margin-top:0">Marca o que essa obra tem. O preço da mão de obra sobe no ponto certo.</p>
+      <div class="chips" id="mDific">
+        <button class="chip" data-d="alta">🪜 Parede alta / andaime <em>+15%</em></button>
+        <button class="chip" data-d="ruim">🧱 Parede ruim, muito reparo <em>+15%</em></button>
+        <button class="chip" data-d="detalhe">✂️ Muito recorte e detalhe <em>+10%</em></button>
+        <button class="chip" data-d="mobilia">🛋️ Casa com móveis / habitada <em>+10%</em></button>
+        <button class="chip" data-d="pressa">⏰ Cliente com pressa <em>+15%</em></button>
+      </div>
+    </div>
+
     <div class="live" id="liveArea">Área a pintar: <b>0,00 m²</b></div>
     <button class="btn" id="btnCalcular">CALCULAR ORÇAMENTO</button>
     <button class="link" data-back>Voltar</button>
@@ -357,6 +369,7 @@
 
     <div class="niveis" id="rNiveis"></div>
     <div class="rows" id="rRows"></div>
+    <div id="rMinimo"></div>
     <div id="rRegiao"></div>
 
     <div class="card app-only" id="ajustes">
@@ -368,6 +381,12 @@
       </div>
       <label>Validade do orçamento (dias)<input inputmode="numeric" id="aValidade" value="15"></label>
       <label>Observações<textarea id="aObs" rows="2" placeholder="Ex.: pagamento 50% no início e 50% na entrega"></textarea></label>
+    </div>
+
+    <div class="card app-only tacaro-card">
+      <h3>Cliente achou caro? 🤔</h3>
+      <p class="hint" style="margin-top:0">12 respostas prontas pra segurar seu preço sem perder o cliente.</p>
+      <button class="btn ghost small" id="btnTaCaro" type="button">VER RESPOSTAS PRONTAS</button>
     </div>
 
     <div class="app-only actions">
@@ -398,6 +417,11 @@
       <li>✅ Tabela com seus preços salva</li>
       <li>✅ Calculadora de tinta</li>
       <li>✅ Desconto e opção "cliente compra o material"</li>
+      <li>✅ Mínimo, justo e premium: você escolhe o nível e o total muda</li>
+      <li>✅ Orçamento por voz: fala as medidas e o app preenche</li>
+      <li>🎁 <b>Bônus:</b> seu mínimo pra não ter prejuízo (o app avisa quando o preço não paga seu dia)</li>
+      <li>🎁 <b>Bônus:</b> ajuste pela dificuldade da obra</li>
+      <li>🎁 <b>Bônus:</b> 12 respostas prontas pro "tá caro"</li>
     </ul>
 
     <div class="plans">
@@ -507,6 +531,26 @@
         </div>
       </div>
       <div class="card">
+        <h3>Seu mínimo pra não ter prejuízo</h3>
+        <p class="hint" style="margin-top:0">O app avisa quando um orçamento paga menos que o seu dia.</p>
+        <div class="grid2">
+          <label>Gastos do mês (R$)<input inputmode="decimal" data-k="custo_mes" placeholder="aluguel, carro, contas…"></label>
+          <label>Quanto quer ganhar no mês (R$)<input inputmode="decimal" data-k="meta_mes" placeholder="0,00"></label>
+          <label>Dias que trabalha no mês<input inputmode="numeric" data-k="dias_mes" placeholder="22"></label>
+        </div>
+        <div class="min-dia" id="tMinDia"></div>
+      </div>
+      <div class="card">
+        <h3>Ajuste pela dificuldade (%)</h3>
+        <div class="grid2">
+          <label>Parede alta / andaime<input inputmode="decimal" data-k="dif_alta" placeholder="15"></label>
+          <label>Parede ruim / reparo<input inputmode="decimal" data-k="dif_ruim" placeholder="15"></label>
+          <label>Recorte e detalhe<input inputmode="decimal" data-k="dif_detalhe" placeholder="10"></label>
+          <label>Casa com móveis<input inputmode="decimal" data-k="dif_mobilia" placeholder="10"></label>
+          <label>Cliente com pressa<input inputmode="decimal" data-k="dif_pressa" placeholder="15"></label>
+        </div>
+      </div>
+      <div class="card">
         <h3>Material (R$)</h3>
         <div class="grid2">
           <label>Lata 18 L<input inputmode="decimal" data-k="preco_lata18"></label>
@@ -574,6 +618,14 @@
 <!-- PDF (impressão) -->
 <div id="pdf"></div>
 
+<div class="voz-modal" id="caroModal" hidden>
+  <div class="voz-box caro-box">
+    <h3>Respostas pro "tá caro"</h3>
+    <p class="hint">Toque pra copiar ou mandar direto no WhatsApp. Ajuste o texto do seu jeito.</p>
+    <div id="caroLista"></div>
+    <button class="btn" id="caroFechar" type="button">FECHAR</button>
+  </div>
+</div>
 <div class="voz-modal" id="vozModal" hidden>
   <div class="voz-box">
     <h3>Fale pelo teclado</h3>
@@ -585,9 +637,9 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=12"></script>
-<script src="voz.js?v=12"></script>
-<script src="app.js?v=12"></script>
-<script src="funil.js?v=12"></script>
+<script src="config.js?v=13"></script>
+<script src="voz.js?v=13"></script>
+<script src="app.js?v=13"></script>
+<script src="funil.js?v=13"></script>
 </body>
 </html>

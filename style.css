@@ -319,3 +319,17 @@ body:not(.mode-app) .app-only{display:none}
 .d3n.sel{border-color:#ffc23d;background:#fff6dc;transform:scale(1.03)}
 .dedo{position:absolute;left:46%;top:120px;width:28px;height:28px;border-radius:50%;background:rgba(15,42,71,.35);border:2px solid #fff;opacity:0;transition:top .45s ease,opacity .3s,transform .15s;pointer-events:none}
 .dedo.in{opacity:1}.dedo.tap{transform:scale(.75);background:rgba(15,42,71,.55)}
+
+/* ---------- dificuldade / mínimo / tá caro ---------- */
+#mDific .chip em{font-style:normal;font-weight:900;color:var(--laranja2);margin-left:4px}
+#mDific .chip.on em{color:#1b0d00}
+.minbox{margin:12px 0 4px;padding:13px 14px;border-radius:14px;font-size:15px;line-height:1.4}
+.minbox.ok{background:rgba(37,211,102,.12);border:1.5px solid rgba(37,211,102,.45)}
+.minbox.ruim{background:rgba(255,90,79,.12);border:1.5px solid rgba(255,90,79,.55)}
+.min-dia{margin-top:10px;padding:10px 12px;border-radius:12px;background:#0f2a47;font-size:15px}.min-dia b{color:var(--laranja2)}
+.caro-box{max-height:88vh;overflow:auto}
+.caro-item{background:#0f2a47;border:1px solid var(--linha);border-radius:14px;padding:12px;margin-top:10px}
+.caro-item p{margin:0 0 8px;font-size:14.5px}
+.caro-item div{display:flex;gap:8px}
+.caro-cp,.caro-zap{flex:1;text-align:center;border:0;border-radius:10px;padding:9px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none}
+.caro-cp{background:var(--azul3);color:var(--txt)}.caro-zap{background:var(--verde);color:#06240f}

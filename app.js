@@ -97,7 +97,7 @@ $("#btnPrecosOk").addEventListener("click",function(){
 /* ---------- medidas ---------- */
 var atual=null; // orçamento em edição
 function novoOrcamento(){
-  atual={id:null,cliente:"",endereco:"",paredes:[{l:"",a:""}],portas:0,janelas:0,servicos:["pintura"],demaos:2,nivel:"justo",
+  atual={id:null,cliente:"",endereco:"",paredes:[{l:"",a:""}],portas:0,janelas:0,servicos:["pintura"],demaos:2,nivel:"justo",dific:[],
     clienteMaterial:false,descPct:"",descRs:"",validade:15,obs:""};
   preencherMedidas();
 }
@@ -105,6 +105,7 @@ function preencherMedidas(){
   $("#mCliente").value=atual.cliente;$("#mEndereco").value=atual.endereco;
   $("#mPortas").value=atual.portas;$("#mJanelas").value=atual.janelas;$("#mDemaos").value=atual.demaos;
   $$("#mServicos .chip").forEach(function(c){c.classList.toggle("on",atual.servicos.indexOf(c.getAttribute("data-s"))>-1)});
+  if(!atual.dific)atual.dific=[];$$("#mDific .chip").forEach(function(c){c.classList.toggle("on",atual.dific.indexOf(c.getAttribute("data-d"))>-1)});
   renderParedes();
 }
 function renderParedes(){
@@ -132,6 +133,10 @@ $("#btnAddParede").addEventListener("click",function(){atual.paredes.push({l:"",
     atualizarArea();
   });
 });
+$$("#mDific .chip").forEach(function(c){c.addEventListener("click",function(){
+  var d=c.getAttribute("data-d");if(!atual.dific)atual.dific=[];var i=atual.dific.indexOf(d);
+  if(i>-1)atual.dific.splice(i,1);else atual.dific.push(d);c.classList.toggle("on",i<0);
+})});
 $$("#mServicos .chip").forEach(function(c){c.addEventListener("click",function(){
   var s=c.getAttribute("data-s"),i=atual.servicos.indexOf(s);
   if(i>-1){if(atual.servicos.length===1){toast("Escolhe pelo menos um serviço");return}atual.servicos.splice(i,1)}else atual.servicos.push(s);
@@ -171,6 +176,9 @@ function niveis(){
   return {base:base,unid:d?"/dia":"/m²",
     min:{v:mn||Math.round(base*0.8*2)/2,sug:!mn},justo:{v:base,sug:false},prem:{v:pr||Math.round(base*1.4*2)/2,sug:!pr}};
 }
+var DIF_NOME={alta:"parede alta",ruim:"parede ruim",detalhe:"recorte e detalhe",mobilia:"casa com móveis",pressa:"pressa"},DIF_PADRAO={alta:15,ruim:15,detalhe:10,mobilia:10,pressa:15};
+function pctDif(k){var v=cfg["dif_"+k];return (v===undefined||v==="")?DIF_PADRAO[k]:num(v)}
+function diaMinimo(){var g=num(cfg.custo_mes)+num(cfg.meta_mes),d=num(cfg.dias_mes)||22;return g>0?g/d:0}
 function fatorNivel(o){var n=niveis();if(!n.base||!o.nivel||o.nivel==="justo")return 1;return n[o.nivel].v/n.base}
 function calcular(o){
   var area=areaLiquida(o),r={area:area,itens:[],material:0,maoObra:0,dias:0};
@@ -196,11 +204,14 @@ function calcular(o){
   if(cfg.modo==="diaria"){
     var dCob=Math.ceil(r.dias),mo=dCob*num(cfg.diaria)*fatorNivel(o);
     r.itens.push({t:"Mão de obra ("+dCob+(dCob>1?" diárias":" diária")+")",v:mo});
-    if(num(cfg.diaria_ajudante)>0){var aj=dCob*num(cfg.diaria_ajudante);mo+=aj;r.itens.push({t:"Ajudante ("+dCob+(dCob>1?" diárias":" diária")+")",v:aj})}
+    if(num(cfg.diaria_ajudante)>0){var aj=dCob*num(cfg.diaria_ajudante);mo+=aj;r.ajudante=aj;r.itens.push({t:"Ajudante ("+dCob+(dCob>1?" diárias":" diária")+")",v:aj})}
     r.maoObra=mo;
   }else{
     var fN=fatorNivel(o);o.servicos.forEach(function(s){var pm=num(cfg["m2_"+s])*fN;var v=area*pm;r.maoObra+=v;r.itens.push({t:SERV[s]+(pm?" ("+fmt(area)+" m² × "+brl(pm)+")":""),v:v,np:!pm})});
   }
+  var dif=(o.dific||[]).filter(function(k){return DIF_NOME[k]});
+  if(dif.length&&r.maoObra>0){var pc=dif.reduce(function(t,k){return t+pctDif(k)},0);if(pc>0){var base=r.maoObra-(r.ajudante||0),ajD=base*pc/100;
+    r.itens.push({t:"Ajuste da obra (+"+fmt(pc,pc%1?1:0)+"%: "+dif.map(function(k){return DIF_NOME[k]}).join(", ")+")",v:ajD});r.maoObra+=ajD;r.ajusteObra=ajD}}
   r.subtotal=r.maoObra+(o.clienteMaterial?0:r.material);
   var dPct=Math.min(100,Math.max(0,num(o.descPct))),dRs=Math.max(0,num(o.descRs));
   r.desconto=Math.min(r.subtotal,r.subtotal*dPct/100+dRs);
@@ -230,8 +241,15 @@ function renderNiveis(){
     el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");
   })});
 }
+function renderMinimo(){
+  var box=$("#rMinimo"),min=diaMinimo();if(!box)return;
+  if(!min||!res||!res.dias){box.innerHTML="";return}
+  var ganho=(res.maoObra-(res.ajudante||0)-res.desconto)/res.dias,ok=ganho>=min;
+  box.innerHTML='<div class="minbox '+(ok?'ok':'ruim')+'">'+(ok?'✅ Esse orçamento paga <b>'+brl(ganho)+' por dia</b>. Acima do seu mínimo de '+brl(min)+'.':
+    '⚠️ Esse orçamento paga só <b>'+brl(ganho)+' por dia</b>. Seu mínimo é <b>'+brl(min)+'</b>. Suba o nível, marque a dificuldade ou tire o desconto.')+'</div>';
+}
 function mostrarResultado(anim){
-  res=calcular(atual);renderNiveis();
+  res=calcular(atual);renderNiveis();setTimeout(renderMinimo,0);
   $("#rTitulo").textContent=atual.cliente?("Orçamento de "+atual.cliente):"Orçamento pronto!";
   $("#rSub").textContent=fmt(res.area)+" m² · "+atual.servicos.map(function(s){return SERV[s]}).join(", ")+" · "+atual.demaos+(atual.demaos>1?" demãos":" demão");
   $("#rTotal").textContent=brl(res.total);
@@ -465,6 +483,36 @@ $$(".voz").forEach(function(box){
     if(!vozAtiva)reset();
   });
 });
+
+
+/* ---------- respostas pro "tá caro" ---------- */
+var CARO=[
+ "Entendo! Esse valor é porque eu faço o serviço completo: proteção dos móveis e do piso, preparo da parede e limpeza no final. Prefere que eu te explique item por item?",
+ "Posso te mostrar onde está cada parte do valor: material, mão de obra e o tempo da obra. Tá tudo no PDF que te mandei. Quer que eu ajuste alguma coisa?",
+ "Se ficar pesado agora, consigo dividir: uma parte no começo e o resto na entrega. Assim fica melhor pra você?",
+ "Uma opção pra baixar o valor é você mesmo comprar o material e eu cobrar só a mão de obra. Quer que eu refaça o orçamento assim?",
+ "Consigo baixar se a gente tirar algum cômodo agora e fazer depois. Qual parte é mais importante pra você começar?",
+ "Trabalho com tinta de qualidade porque dura muito mais. Tinta barata descasca e você acaba gastando de novo em pouco tempo.",
+ "Pode pegar outros orçamentos sim, é normal! Só repara se estão incluindo massa, preparo e duas demãos, porque é isso que faz o acabamento ficar bonito.",
+ "Esse é o meu preço justo pra entregar bem feito e no prazo. Prefiro te passar o valor certo agora do que aparecer cobrando a mais no meio da obra.",
+ "O valor inclui garantia: se aparecer qualquer defeito no acabamento, eu volto e arrumo sem custo.",
+ "Se você fechar até sexta, consigo começar já na semana que vem. Quer que eu reserve a data pra você?",
+ "Me fala quanto você tinha pensado em investir que eu vejo o que dá pra fazer dentro desse valor, sem estragar o acabamento.",
+ "Sem problema! Fica com o orçamento. Ele vale por 15 dias. Se decidir, é só me chamar aqui que eu encaixo na agenda."
+];
+function abrirCaro(){
+  var tel="";var box=$("#caroLista");
+  box.innerHTML=CARO.map(function(t,i){return '<div class="caro-item"><p>'+esc(t)+'</p><div><button class="caro-cp" data-i="'+i+'">📋 Copiar</button><a class="caro-zap" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(t)+'">💬 Mandar</a></div></div>'}).join("");
+  $$(".caro-cp",box).forEach(function(b){b.addEventListener("click",function(){var t=CARO[+b.getAttribute("data-i")];
+    (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Copiado ✓")},function(){toast("Segura no texto pra copiar")})})});
+  $("#caroModal").hidden=false;
+}
+$("#btnTaCaro").addEventListener("click",abrirCaro);
+$("#caroFechar").addEventListener("click",function(){$("#caroModal").hidden=true});
+/* mínimo no painel de preços */
+function atualizarMinDia(){var el=$("#tMinDia");if(!el)return;var m=diaMinimo();el.innerHTML=m?('Seu dia mínimo: <b>'+brl(m)+'</b>'):'Preencha pra ver o seu dia mínimo.'}
+["custo_mes","meta_mes","dias_mes"].forEach(function(k){$$('[data-k="'+k+'"]').forEach(function(el){el.addEventListener("input",function(){setTimeout(atualizarMinDia,0)})})});
+atualizarMinDia();
 
 /* ---------- início ---------- */
 if(cfg.nome)$("#pNome").value=cfg.nome;
