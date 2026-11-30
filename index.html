@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <div id="app">
@@ -202,6 +202,12 @@
           <div class="fechado">✓ FECHADO</div>
         </div>
       </div></div>
+    </div>
+
+    <h3 class="fn-h center" style="font-size:23px;margin-top:8px">A diferença entre <span class="red">perder</span> e <span class="ok">fechar</span> a obra</h3>
+    <div class="ad">
+      <figure class="ad-a"><img src="img/antes.webp" alt="" loading="lazy" width="600" height="600"><figcaption><small>ANTES</small><b>Orçamento no chute, no áudio, no outro dia…</b><span>O cliente sumiu. 😔</span></figcaption></figure>
+      <figure class="ad-d"><img src="img/depois.webp" alt="" loading="lazy" width="600" height="600"><figcaption><small>DEPOIS</small><b>PDF com sua marca, em 2 minutos</b><span>O cliente fechou na hora. 🤝</span></figcaption></figure>
     </div>
 
     <p class="center fn-pg"><b>Seu 1º orçamento é grátis.</b> Faz agora com as suas medidas reais.</p>
@@ -406,6 +412,7 @@
 <section class="screen" id="s-paywall">
   <div class="pad">
     <h2 class="center">Gostou? <span class="hl">Destrave o OrçaPintor completo</span></h2>
+    <img class="pw-hero" src="img/pintor-app.webp" alt="Pintor mostrando o orçamento pronto no OrçaPintor" width="768" height="1376" loading="lazy">
     <div class="pdf-blur">
       <div class="pdf-fake" id="pdfFake"></div>
       <div class="lock">🔒 PDF com sua marca liberado no app completo</div>
@@ -419,10 +426,14 @@
       <li>✅ Desconto e opção "cliente compra o material"</li>
       <li>✅ Mínimo, justo e premium: você escolhe o nível e o total muda</li>
       <li>✅ Orçamento por voz: fala as medidas e o app preenche</li>
-      <li>🎁 <b>Bônus:</b> seu mínimo pra não ter prejuízo (o app avisa quando o preço não paga seu dia)</li>
-      <li>🎁 <b>Bônus:</b> ajuste pela dificuldade da obra</li>
-      <li>🎁 <b>Bônus:</b> 12 respostas prontas pro "tá caro"</li>
     </ul>
+
+    <p class="fn-cap center">E AINDA: 3 BÔNUS INCLUSOS</p>
+    <div class="bonus">
+      <div class="bn"><img src="img/bonus-minimo.webp" alt="" loading="lazy" width="90" height="90"><div><small>BÔNUS 1</small><b>Seu mínimo pra não ter prejuízo</b><p>Coloca seus gastos do mês e o app avisa quando um orçamento não paga o seu dia.</p></div></div>
+      <div class="bn"><img src="img/bonus-dificuldade.webp" alt="" loading="lazy" width="90" height="90"><div><small>BÔNUS 2</small><b>Ajuste pela dificuldade da obra</b><p>Parede alta, parede ruim, muito recorte, pressa do cliente: o preço sobe no ponto certo.</p></div></div>
+      <div class="bn"><img src="img/bonus-tacaro.webp" alt="" loading="lazy" width="90" height="90"><div><small>BÔNUS 3</small><b>12 respostas prontas pro "tá caro"</b><p>Mensagens de WhatsApp pra segurar seu preço sem perder o cliente.</p></div></div>
+    </div>
 
     <div class="plans">
       <a class="plan best" id="planoVitalicio" href="#">
@@ -637,9 +648,9 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=13"></script>
-<script src="voz.js?v=13"></script>
-<script src="app.js?v=13"></script>
-<script src="funil.js?v=13"></script>
+<script src="config.js?v=14"></script>
+<script src="voz.js?v=14"></script>
+<script src="app.js?v=14"></script>
+<script src="funil.js?v=14"></script>
 </body>
 </html>

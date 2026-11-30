@@ -333,3 +333,21 @@ body:not(.mode-app) .app-only{display:none}
 .caro-item div{display:flex;gap:8px}
 .caro-cp,.caro-zap{flex:1;text-align:center;border:0;border-radius:10px;padding:9px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;text-decoration:none}
 .caro-cp{background:var(--azul3);color:var(--txt)}.caro-zap{background:var(--verde);color:#06240f}
+
+/* ---------- imagens do funil ---------- */
+.dor-foto{min-height:320px}.dor-foto img{object-position:center 30%}
+.ok{color:#3be57f}
+.ad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 18px}
+.ad figure{margin:0;border-radius:18px;overflow:hidden;background:var(--card);border:2px solid var(--linha)}
+.ad img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.ad-a{border-color:rgba(255,90,79,.6)!important}.ad-a img{filter:grayscale(.4)}
+.ad-d{border-color:rgba(37,211,102,.6)!important}
+.ad figcaption{padding:10px}.ad small{display:block;font-weight:900;letter-spacing:.1em;font-size:11px}
+.ad-a small{color:#ff7b6b}.ad-d small{color:#3be57f}
+.ad b{display:block;font-size:13px;line-height:1.25;margin:3px 0}.ad span{font-size:13px;color:var(--mut)}
+.pw-hero{display:block;width:100%;height:auto;max-width:320px;margin:10px auto 6px;border-radius:22px;aspect-ratio:3/4;object-fit:cover;object-position:center 42%;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.bonus{display:grid;gap:10px;margin-bottom:8px}
+.bn{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid rgba(255,122,26,.45);border-radius:16px;padding:10px}
+.bn img{width:78px;height:78px;border-radius:14px;flex:none}
+.bn small{color:var(--laranja2);font-weight:900;letter-spacing:.08em;font-size:11px}.bn b{display:block;font-size:15px;line-height:1.25}
+.bn p{margin:3px 0 0;font-size:13px;color:var(--mut)}
