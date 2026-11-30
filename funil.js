@@ -144,4 +144,30 @@ async function d4(el){
   await sleep(600);fe.classList.add("in");await sleep(2600);pdf.classList.remove("in","out");
 }
 $("#btnDemoOk").addEventListener("click",function(){go("s-perfil")});
+/* ---------- página de vendas ---------- */
+$("#btnDemoComprar").addEventListener("click",function(){go("s-paywall")});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#pw"]');if(!a)return;e.preventDefault();var t=$(a.getAttribute("href"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
+var pdfF=$("#pdfFake");new MutationObserver(function(){$(".so-orc").classList.toggle("tem",!!pdfF.innerHTML.trim())}).observe(pdfF,{childList:true});
+var vendasLoop=false;
+async function heroFala(){
+  if(vendasLoop)return;vendasLoop=true;var txt=$(".vf-txt"),tm=$(".vf-tm"),ond=$(".vf-onda");
+  var frases=["Orçamento pra <b>Dona Maria</b>. Duas paredes de <b>4 por 2 e 70</b>, com massa.","Sala de <b>5 por 2 e 60</b>, uma porta, <b>parede alta</b>.","Cliente <b>Seu João</b>. Três paredes de <b>3 por 2 e 80</b>, textura."];
+  var k=0;while($("#s-paywall").classList.contains("on")){
+    var f=frases[k%frases.length],plain=f.replace(/<[^>]+>/g,""),t0=Date.now();ond.classList.add("on");
+    for(var i=1;i<=plain.length;i++){var n=0,out="",ab=false;for(var j=0;j<f.length&&n<i;j++){if(f[j]==="<"){var e2=f.indexOf(">",j);out+=f.slice(j,e2+1);j=e2;continue}out+=f[j];n++}
+      if((out.match(/<b>/g)||[]).length>(out.match(/<\/b>/g)||[]).length)out+="</b>";txt.innerHTML=out;tm.textContent="0:"+String(Math.min(59,Math.floor((Date.now()-t0)/1000)+1)).padStart(2,"0");await sleep(55)}
+    ond.classList.remove("on");await sleep(2200);k++}
+  vendasLoop=false;
+}
+var contou=false;
+var ioV=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.target.classList.contains("v-faz")&&e.isIntersecting&&!contou){contou=true;var el=$(".vfz-v"),v=+el.getAttribute("data-v"),t0=performance.now();
+    (function k(n){var p=Math.min(1,(n-t0)/1300);el.textContent=brl(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(k)})(t0)}
+  if(e.target.id==="pwOferta")$("#vSticky").classList.toggle("esc",e.isIntersecting);
+  if(e.target.classList.contains("v-hero"))$("#vSticky").classList.toggle("cedo",e.isIntersecting);
+  if(e.target.classList.contains("v-sec")&&e.isIntersecting)e.target.classList.add("vis");
+})},{threshold:0.2}):null;
+if(ioV)$$(".v-faz,#pwOferta,.v-hero,.vendas .v-sec").forEach(function(el){ioV.observe(el)});
+new MutationObserver(function(){if($("#s-paywall").classList.contains("on")){heroFala();if(!ioV)$$(".vendas .v-sec").forEach(function(s){s.classList.add("vis")})}}).observe($("#s-paywall"),{attributes:true,attributeFilter:["class"]});
+
 })();

@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <div id="app">
@@ -210,8 +210,9 @@
       <figure class="ad-d"><img src="img/depois.webp" alt="" loading="lazy" width="600" height="600"><figcaption><small>DEPOIS</small><b>PDF com sua marca, em 2 minutos</b><span>O cliente fechou na hora. 🤝</span></figcaption></figure>
     </div>
 
-    <p class="center fn-pg"><b>Seu 1º orçamento é grátis.</b> Faz agora com as suas medidas reais.</p>
-    <button class="btn verde" id="btnDemoOk">FAZER MEU ORÇAMENTO GRÁTIS →</button>
+    <p class="center fn-pg"><b>Pagamento único.</b> Sem mensalidade: paga uma vez e o app é seu pra sempre.</p>
+    <button class="btn verde" id="btnDemoComprar">QUERO O APLICATIVO →</button>
+    <button class="btn ghost" id="btnDemoOk">TESTAR GRÁTIS: FAZER 1 ORÇAMENTO</button>
     <p class="fn-nota">Os passos acima são uma demonstração. O orçamento usa só os preços que você colocar. Este produto não pertence ao Facebook nem é endossado pelo Facebook.</p>
   </div>
 </section>
@@ -409,49 +410,159 @@
 </section>
 
 <!-- ============ 5. DESTRAVAR ============ -->
-<section class="screen" id="s-paywall">
+<section class="screen vendas" id="s-paywall">
+  <div class="topo-faixa">PINTOR, PARE DE COBRAR NO CHUTE</div>
   <div class="pad">
-    <h2 class="center">Gostou? <span class="hl">Destrave o OrçaPintor completo</span></h2>
-    <img class="pw-hero" src="img/pintor-app.webp" alt="Pintor mostrando o orçamento pronto no OrçaPintor" width="768" height="1376" loading="lazy">
-    <div class="pdf-blur">
-      <div class="pdf-fake" id="pdfFake"></div>
-      <div class="lock">🔒 PDF com sua marca liberado no app completo</div>
+    <h1 class="v-h1">Faça o orçamento da pintura em <span class="mk">2 minutos</span> só falando, com os <span class="mk">SEUS preços</span></h1>
+    <div class="v-hero">
+      <img src="img/pintor-app.webp" alt="Pintor mostrando o OrçaPintor" width="768" height="1376">
+      <div class="v-fala"><p class="vf-t"><span class="rec-dot"></span>Falando no OrçaPintor <b class="vf-tm">0:00</b></p><p class="vf-txt"></p><div class="vf-onda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     </div>
-    <ul class="benef">
-      <li>✅ Orçamentos ilimitados</li>
-      <li>✅ PDF com seu nome e logo, pronto pro WhatsApp</li>
-      <li>✅ Histórico de orçamentos e lista de clientes</li>
-      <li>✅ Tabela com seus preços salva</li>
-      <li>✅ Calculadora de tinta</li>
-      <li>✅ Desconto e opção "cliente compra o material"</li>
-      <li>✅ Mínimo, justo e premium: você escolhe o nível e o total muda</li>
-      <li>✅ Orçamento por voz: fala as medidas e o app preenche</li>
-    </ul>
+    <a class="btn verde v-cta" href="#pwOferta">QUERO MEU ORÇAPINTOR →</a>
+    <a class="btn ghost v-cta2" href="#pwComo">COMO FUNCIONA</a>
 
-    <p class="fn-cap center">E AINDA: 3 BÔNUS INCLUSOS</p>
-    <div class="bonus">
-      <div class="bn"><img src="img/bonus-minimo.webp" alt="" loading="lazy" width="90" height="90"><div><small>BÔNUS 1</small><b>Seu mínimo pra não ter prejuízo</b><p>Coloca seus gastos do mês e o app avisa quando um orçamento não paga o seu dia.</p></div></div>
-      <div class="bn"><img src="img/bonus-dificuldade.webp" alt="" loading="lazy" width="90" height="90"><div><small>BÔNUS 2</small><b>Ajuste pela dificuldade da obra</b><p>Parede alta, parede ruim, muito recorte, pressa do cliente: o preço sobe no ponto certo.</p></div></div>
-      <div class="bn"><img src="img/bonus-tacaro.webp" alt="" loading="lazy" width="90" height="90"><div><small>BÔNUS 3</small><b>12 respostas prontas pro "tá caro"</b><p>Mensagens de WhatsApp pra segurar seu preço sem perder o cliente.</p></div></div>
+    <div class="v-orc so-orc"><p class="fn-cap">SEU 1º ORÇAMENTO JÁ ESTÁ PRONTO</p>
+      <div class="pdf-blur"><div class="pdf-fake" id="pdfFake"></div><div class="lock">🔒 Libere o PDF com sua marca no app completo</div></div>
     </div>
 
-    <div class="plans">
-      <a class="plan best" id="planoVitalicio" href="#">
-        <span class="tag">MAIS ESCOLHIDO</span>
-        <b>Vitalício</b>
-        <div class="price">R$ 45</div>
-        <small>pagamento único · acesso pra sempre</small>
-      </a>
-      <a class="plan" id="planoMensal" href="#">
-        <b>Mensal</b>
-        <div class="price">R$ 26,90<small>/mês</small></div>
-        <small>cancele quando quiser</small>
-      </a>
-    </div>
-    <p class="guarantee">🛡️ 7 dias de garantia: se não gostar, devolvemos seu dinheiro.</p>
-    <p class="mini center">Não precisa instalar nada: usa no navegador ou adiciona à tela inicial.</p>
-    <button class="link" id="btnJaComprei2">Já comprei? Entrar com meu e-mail</button>
+    <section class="v-sec" id="pwComo">
+      <h2>Como funciona</h2><p class="v-sub">Veja o app montando o orçamento enquanto você fala:</p>
+      <div class="v-steps">
+        <div class="vs"><div class="vs-ic">🎤<span>“duas paredes de <b>4 por 2,70</b>”</span></div><h3><em>1.</em> Fala a obra</h3><p>Toca no microfone e fala as medidas e o serviço.</p></div>
+        <i class="vs-ar">↓</i>
+        <div class="vs"><div class="vs-tab"><p><span>Área</span><b>19,92 m²</b></p><p><span>Tinta</span><b>1 galão 3,6 L</b></p><p><span>Massa</span><b>1 lata</b></p></div><h3><em>2.</em> O app calcula tudo, até o material</h3><p>Área, tinta, massa, prazo e mão de obra, sem conta de cabeça.</p></div>
+        <i class="vs-ar">↓</i>
+        <div class="vs"><div class="vs-niv"><p><span>MÍNIMO</span><i style="width:45%"></i><b>R$ 14</b></p><p class="on"><span>JUSTO</span><i style="width:65%"></i><b>R$ 18</b></p><p><span>PREMIUM</span><i style="width:100%"></i><b>R$ 25</b></p></div><h3><em>3.</em> Você escolhe quanto cobrar</h3><p>Mínimo, justo e premium, com os seus preços.</p></div>
+        <i class="vs-ar">↓</i>
+        <div class="vs"><div class="vs-zap"><span class="z1">📄 Orcamento-0031.pdf</span><span class="z2">Orçamento nº 0031 ✓</span></div><h3><em>4.</em> Manda o PDF no WhatsApp</h3><p>Com seu nome, sua logo e seu número.</p></div>
+      </div>
+      <a class="btn verde" href="#pwOferta">QUERO COMEÇAR →</a>
+    </section>
+
+    <section class="v-sec">
+      <h2>A diferença entre perder e fechar a obra</h2>
+      <div class="v-ad">
+        <div class="vad"><span class="vad-t r">ANTES ✕</span><div class="vad-cel"><div class="vad-top">Dona Maria</div><div class="vad-msgs"><small>Ontem</small><p class="me">oi dona maria segue o orçamento</p><p class="me">parede 20 metro 360<br>massa 160<br>tinta 110<br>total 630</p></div></div><b class="r">O cliente sumiu. 😔</b></div>
+        <div class="vad"><span class="vad-t g">DEPOIS ✓</span><div class="vad-cel"><div class="vad-top">Dona Maria</div><div class="vad-msgs"><small>Hoje</small><p class="me pdf">📄 <b>Orcamento-0031.pdf</b><br><span>João Pinturas · R$ 672</span></p><p class="ela">Nossa, que profissional! Pode começar segunda? 🙌</p></div></div><b class="g">O cliente fechou na hora. 🤝</b></div>
+      </div>
+      <a class="btn verde" href="#pwOferta">QUERO MANDAR ASSIM →</a>
+    </section>
+
+    <section class="v-sec">
+      <h2>Orçamento rápido não adianta se o preço estiver errado</h2>
+      <div class="v-x"><p class="vx-t">✕ Rápido, com preço chutado</p><p class="vx-q">💭 Preço de cabeça ou do colega</p><ul><li>📍 Mesmo valor pra qualquer obra</li><li>🪣 Esquece tinta e massa</li><li>📅 Não sabe se paga o seu dia</li></ul></div>
+      <div class="v-down">⌄</div>
+      <div class="v-ok"><p class="vx-t">✓ Rápido, com o preço certo</p><div class="vo-eq"><span>💰 Seus preços</span><em>+</em><span>🪣 Material calculado</span><em>+</em><span>🪜 Dificuldade da obra</span><em>=</em><span class="fim">📊 Você sabe o mínimo, o justo e o premium</span></div></div>
+    </section>
+
+    <section class="v-sec">
+      <h2>É isso que o app faz</h2><p class="v-sub">Exemplo: 30 m² de parede com massa.</p>
+      <div class="v-faz">
+        <p><span>30 m² × R$ 18</span><small>Seu preço · R$ 540</small></p><i>+15%</i>
+        <p><span>Parede alta</span><small>Ajuste da obra · R$ 81</small></p><i>+</i>
+        <p><span>Tinta e massa</span><small>Material calculado · R$ 190</small></p><i>=</i>
+        <p class="tot"><span class="vfz-v" data-v="811">R$ 0</span><small>Orçamento pronto</small></p>
+      </div>
+    </section>
+
+    <section class="v-sec">
+      <h2>Veja o orçamento que seu cliente recebe</h2><p class="v-sub">Com seu nome, seu WhatsApp e tudo explicado. <small>(exemplos)</small></p>
+      <div class="pdfx-car"><div class="pdfx"><span class="pdfx-tag">SÓ MÃO DE OBRA</span><div class="pdfx-h"><i>JP</i><div><b>João Pinturas</b><small>Pintor · Brasiléia/AC</small></div><em>💬 WhatsApp</em></div>
+<div class="pdfx-n"><b>ORÇAMENTO Nº 0031</b><small>Válido por 15 dias</small></div><div class="pdfx-c"><small>CLIENTE</small><b>Dona Maria</b><span>TOTAL <b>R$ 988</b></span></div>
+<table><tr><th>Serviço</th><th>Qtd</th><th>Un</th><th>Unit.</th><th>Valor</th></tr><tr><td>Pintura (2 demãos)</td><td>38</td><td>m²</td><td>R$ 18</td><td><b>R$ 684</b></td></tr><tr><td>Massa corrida</td><td>38</td><td>m²</td><td>R$ 8</td><td><b>R$ 304</b></td></tr></table><p class="pdfx-i">Incluso: mão de obra · Não incluso: material</p><p class="pdfx-f">Feito com OrçaPintor</p></div><div class="pdfx"><span class="pdfx-tag">COM MATERIAL</span><div class="pdfx-h"><i>CR</i><div><b>Carlos Reformas</b><small>Pintor · Rio Branco/AC</small></div><em>💬 WhatsApp</em></div>
+<div class="pdfx-n"><b>ORÇAMENTO Nº 0031</b><small>Válido por 15 dias</small></div><div class="pdfx-c"><small>CLIENTE</small><b>Apto 32</b><span>TOTAL <b>R$ 1.832</b></span></div>
+<table><tr><th>Serviço</th><th>Qtd</th><th>Un</th><th>Unit.</th><th>Valor</th></tr><tr><td>Pintura (2 demãos)</td><td>52</td><td>m²</td><td>R$ 16</td><td><b>R$ 832</b></td></tr><tr><td>Tinta 18 L</td><td>2</td><td>lata</td><td>R$ 420</td><td><b>R$ 840</b></td></tr><tr><td>Massa corrida</td><td>2</td><td>lata</td><td>R$ 80</td><td><b>R$ 160</b></td></tr></table><p class="pdfx-i">Incluso: mão de obra e material</p><p class="pdfx-f">Feito com OrçaPintor</p></div><div class="pdfx"><span class="pdfx-tag">POR DIÁRIA</span><div class="pdfx-h"><i>PS</i><div><b>Paulo Santos</b><small>Pintor · Cruzeiro do Sul/AC</small></div><em>💬 WhatsApp</em></div>
+<div class="pdfx-n"><b>ORÇAMENTO Nº 0031</b><small>Válido por 15 dias</small></div><div class="pdfx-c"><small>CLIENTE</small><b>Seu Antônio</b><span>TOTAL <b>R$ 1.320</b></span></div>
+<table><tr><th>Serviço</th><th>Qtd</th><th>Un</th><th>Unit.</th><th>Valor</th></tr><tr><td>Diária de pintor</td><td>4</td><td>dia</td><td>R$ 220</td><td><b>R$ 880</b></td></tr><tr><td>Ajudante</td><td>4</td><td>dia</td><td>R$ 110</td><td><b>R$ 440</b></td></tr></table><p class="pdfx-i">Incluso: mão de obra e ajudante · Não incluso: material</p><p class="pdfx-f">Feito com OrçaPintor</p></div><div class="pdfx"><span class="pdfx-tag">PREMIUM + DIFICULDADE</span><div class="pdfx-h"><i>RL</i><div><b>Renan Lima</b><small>Pintor · Xapuri/AC</small></div><em>💬 WhatsApp</em></div>
+<div class="pdfx-n"><b>ORÇAMENTO Nº 0031</b><small>Válido por 15 dias</small></div><div class="pdfx-c"><small>CLIENTE</small><b>Casa 4</b><span>TOTAL <b>R$ 1.654</b></span></div>
+<table><tr><th>Serviço</th><th>Qtd</th><th>Un</th><th>Unit.</th><th>Valor</th></tr><tr><td>Pintura premium</td><td>45</td><td>m²</td><td>R$ 25</td><td><b>R$ 1.125</b></td></tr><tr><td>Ajuste: parede alta +15%</td><td></td><td></td><td></td><td><b>R$ 169</b></td></tr><tr><td>Textura</td><td>12</td><td>m²</td><td>R$ 30</td><td><b>R$ 360</b></td></tr></table><p class="pdfx-i">Incluso: mão de obra · Material por conta do cliente</p><p class="pdfx-f">Feito com OrçaPintor</p></div></div>
+      <p class="v-arr">ARRASTE PRO LADO →</p>
+      <a class="btn verde" href="#pwOferta">QUERO MANDAR ASSIM →</a>
+    </section>
+
+    <section class="v-sec">
+      <h2>Esse app é pra você</h2>
+      <div class="v-pv"><p class="pv-s">É pra você se…</p><ul><li>✅ Não sabe se está cobrando barato</li><li>✅ Está começando e não sabe quanto pedir</li><li>✅ Perde tempo montando orçamento</li><li>✅ Quer passar mais confiança pro cliente</li></ul>
+      <p class="pv-n">Não é pra você se…</p><ul><li>✕ Só trabalha de carteira assinada</li><li>✕ Não quer mandar orçamento por escrito</li><li>✕ Acha que preço é o que o cliente quiser pagar</li></ul></div>
+      <a class="btn verde" href="#pwOferta">É PRA MIM →</a>
+    </section>
+
+    <section class="v-sec">
+      <h2>Veja tudo que você recebe</h2>
+      <div class="v-tudo">
+        <div><i>🎤</i><b>Orçamento falado</b><p>Fala as medidas e o serviço. O app monta e você confere antes de mandar.</p></div>
+        <div><i>📊</i><b>Mínimo, justo e premium</b><p>Com os seus preços. Toca no nível e o total muda na hora.</p></div>
+        <div><i>🪣</i><b>Material calculado</b><p>Quantas latas e galões de tinta, massa e selador, com a opção "cliente compra".</p></div>
+        <div><i>📄</i><b>PDF em 2 minutos</b><p>Com seu nome, sua logo e seu WhatsApp. Manda direto pro cliente.</p></div>
+        <div><i>🗂️</i><b>Histórico e clientes</b><p>Todos os orçamentos salvos, com o total do mês.</p></div>
+        <div><i>📱</i><b>Funciona no navegador</b><p>É um link, não precisa baixar nada. Dá pra pôr na tela inicial.</p></div>
+      </div>
+    </section>
+
+    <section class="v-sec">
+      <h2>E ainda: 3 bônus pra fechar mais obra</h2>
+      <div class="bonus">
+        <div class="bn"><img src="img/bonus-minimo.webp" alt="" loading="lazy" width="90" height="90"><div><small>BÔNUS 1 · INCLUSO</small><b>Seu mínimo pra não ter prejuízo</b><p>Coloca seus gastos do mês e o app avisa quando um orçamento não paga o seu dia.</p></div></div>
+        <div class="bn"><img src="img/bonus-dificuldade.webp" alt="" loading="lazy" width="90" height="90"><div><small>BÔNUS 2 · INCLUSO</small><b>Ajuste pela dificuldade da obra</b><p>Parede alta, parede ruim, muito recorte, pressa do cliente: o preço sobe no ponto certo.</p></div></div>
+        <div class="bn"><img src="img/bonus-tacaro.webp" alt="" loading="lazy" width="90" height="90"><div><small>BÔNUS 3 · INCLUSO</small><b>12 respostas prontas pro "tá caro"</b><p>Mensagens de WhatsApp pra segurar seu preço sem perder o cliente.</p></div></div>
+      </div>
+      <p class="v-sub center">Todos liberados junto com o acesso.</p>
+    </section>
+
+    <section class="v-sec v-oferta" id="pwOferta">
+      <h2>Garanta seu OrçaPintor hoje</h2>
+      <div class="plans">
+        <a class="plan best" id="planoVitalicio" href="#">
+          <span class="tag">MAIS ESCOLHIDO</span>
+          <b>Vitalício</b>
+          <div class="price">R$ 45</div>
+          <small>NÃO É MENSALIDADE · paga uma vez e é seu pra sempre</small>
+        </a>
+        <a class="plan" id="planoMensal" href="#">
+          <b>Mensal</b>
+          <div class="price">R$ 26,90<small>/mês</small></div>
+          <small>cancele quando quiser</small>
+        </a>
+      </div>
+      <ul class="v-inc">
+        <li>✓ App OrçaPintor completo, orçamentos ilimitados</li><li>✓ Orçamento falado</li><li>✓ Mínimo, justo e premium</li><li>✓ PDF com seu nome, logo e WhatsApp</li><li>✓ Material calculado e histórico</li>
+        <li>🎁 Bônus 1: seu mínimo pra não ter prejuízo</li><li>🎁 Bônus 2: ajuste pela dificuldade da obra</li><li>🎁 Bônus 3: 12 respostas pro "tá caro"</li>
+      </ul>
+      <p class="v-pag">Pix ou cartão · o acesso chega no seu e-mail na hora</p>
+    </section>
+
+    <section class="v-sec v-gar"><div class="gar-n">7<small>DIAS</small></div><h2>Garantia de 7 dias</h2><p>Usou, testou e achou que não é pra você? Pede pelo WhatsApp e devolvemos 100% do dinheiro. Sem perguntas.</p></section>
+
+    <section class="v-sec">
+      <h2>Comece em 2 minutos</h2>
+      <ol class="v-com"><li><b>Conclua a compra</b><span>Pix ou cartão.</span></li><li><b>Receba no e-mail</b><span>O link de acesso chega na hora.</span></li><li><b>Abra no celular</b><span>Sem baixar nada.</span></li><li><b>Faça seu primeiro orçamento</b><span>Hoje mesmo.</span></li></ol>
+      <a class="btn verde" href="#pwOferta">QUERO MEU ORÇAPINTOR →</a>
+    </section>
+
+    <section class="v-sec">
+      <h2>Perguntas frequentes</h2>
+      <div class="v-faq">
+        <details><summary>O microfone funciona no meu celular?</summary><p>Funciona no Android (Chrome) e no iPhone (Safari). Se o seu celular não tiver, o app abre uma caixa pra você usar o microfone do teclado, e entende do mesmo jeito.</p></details>
+        <details><summary>E se o app entender errado o que eu falei?</summary><p>Tudo o que ele entendeu aparece escrito e nos campos. Você confere e corrige antes de calcular.</p></details>
+        <details><summary>De onde vêm os preços?</summary><p>Dos seus preços. Você coloca quanto cobra (por m² ou diária) e o preço do material na sua cidade. O app sugere o mínimo e o premium, e você ajusta.</p></details>
+        <details><summary>Eu cobro por diária. Serve?</summary><p>Serve. Você escolhe cobrar por m² ou por diária, com ou sem ajudante.</p></details>
+        <details><summary>E se o cliente achar caro?</summary><p>Você tem os 3 níveis pra negociar sem chutar, e 12 respostas prontas pro "tá caro" no próprio app.</p></details>
+        <details><summary>Sou iniciante. Serve pra mim?</summary><p>Serve, e ajuda ainda mais: o app calcula a tinta e o material e avisa quando o preço não paga o seu dia.</p></details>
+        <details><summary>Precisa instalar alguma coisa?</summary><p>Não. É um link que abre no navegador do celular. Se quiser, dá pra adicionar na tela inicial como um app.</p></details>
+        <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pede pelo WhatsApp e devolvemos 100% do dinheiro.</p></details>
+      </div>
+    </section>
+
+    <section class="v-sec v-fim">
+      <h2>Seu próximo orçamento já pode sair com o preço certo</h2>
+      <p class="v-fim-p">R$ 45 · pagamento único</p>
+      <a class="btn verde" href="#pwOferta">GARANTIR MEU ACESSO →</a>
+      <p class="v-sel">🔒 Pagamento seguro · 🛡️ Garantia de 7 dias · ⚡ Acesso imediato</p>
+      <button class="link" id="btnJaComprei2">Já comprei? Entrar com meu e-mail</button>
+      <p class="fn-nota">Os valores do app são os que você informa. O preço final é definido pelo profissional. Este produto não pertence ao Facebook nem é endossado pelo Facebook.</p>
+    </section>
   </div>
+  <div class="v-sticky" id="vSticky"><a class="btn verde" href="#pwOferta">QUERO MEU ORÇAPINTOR · R$ 45</a></div>
 </section>
 
 <!-- ============ LOGIN ============ -->
@@ -648,9 +759,9 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=14"></script>
-<script src="voz.js?v=14"></script>
-<script src="app.js?v=14"></script>
-<script src="funil.js?v=14"></script>
+<script src="config.js?v=15"></script>
+<script src="voz.js?v=15"></script>
+<script src="app.js?v=15"></script>
+<script src="funil.js?v=15"></script>
 </body>
 </html>
