@@ -111,6 +111,9 @@ function parsePrecos(texto){
   v=pega(new RegExp("(?:lata\\s*de\\s*)?massa(?:\\s*corrida)?(?:\\s*a\\s*lata|\\s*lata)?"+V+"(?!\\s*(?:reais)?\\s*(?:o|por|no)\\s*metro)"));if(v!==null&&r.m2_massa===undefined)r.preco_massa=v;
   v=pega(new RegExp("(?:lata\\s*de\\s*)?selador(?:\\s*a\\s*lata|\\s*lata)?"+V+"(?!\\s*(?:reais)?\\s*(?:o|por|no)\\s*metro)"));if(v!==null&&r.m2_selador===undefined)r.preco_selador=v;
   v=pega(new RegExp("(?:regi[ãa]o|cobram|concorr[êe]ncia)[^\\d]{0,30}"+NUM));if(v!==null)r.regiao_m2=v;
+  v=pega(new RegExp("m[íi]nimo"+V));if(v!==null)r.nivel_min=v;
+  v=pega(new RegExp("(?:premium|caprichado|completo)"+V));if(v!==null)r.nivel_prem=v;
+  v=pega(new RegExp("\\bjusto"+V));if(v!==null)r.nivel_justo=v;
   return r;
 }
 

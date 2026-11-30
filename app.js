@@ -97,7 +97,7 @@ $("#btnPrecosOk").addEventListener("click",function(){
 /* ---------- medidas ---------- */
 var atual=null; // orçamento em edição
 function novoOrcamento(){
-  atual={id:null,cliente:"",endereco:"",paredes:[{l:"",a:""}],portas:0,janelas:0,servicos:["pintura"],demaos:2,
+  atual={id:null,cliente:"",endereco:"",paredes:[{l:"",a:""}],portas:0,janelas:0,servicos:["pintura"],demaos:2,nivel:"justo",
     clienteMaterial:false,descPct:"",descRs:"",validade:15,obs:""};
   preencherMedidas();
 }
@@ -164,6 +164,14 @@ function desenharParede(){
 }
 
 /* ---------- cálculo ---------- */
+/* níveis de preço: mínimo / justo / premium (preços do próprio pintor) */
+function niveis(){
+  var d=cfg.modo==="diaria",base=num(d?cfg.diaria:cfg.m2_pintura);
+  var mn=num(d?cfg.diaria_min:cfg.m2_pintura_min),pr=num(d?cfg.diaria_prem:cfg.m2_pintura_prem);
+  return {base:base,unid:d?"/dia":"/m²",
+    min:{v:mn||Math.round(base*0.8*2)/2,sug:!mn},justo:{v:base,sug:false},prem:{v:pr||Math.round(base*1.4*2)/2,sug:!pr}};
+}
+function fatorNivel(o){var n=niveis();if(!n.base||!o.nivel||o.nivel==="justo")return 1;return n[o.nivel].v/n.base}
 function calcular(o){
   var area=areaLiquida(o),r={area:area,itens:[],material:0,maoObra:0,dias:0};
   // tinta
@@ -186,12 +194,12 @@ function calcular(o){
   r.dias=area>0?Math.max(1,Math.ceil(diasExatos*2)/2):0;
   // mão de obra
   if(cfg.modo==="diaria"){
-    var dCob=Math.ceil(r.dias),mo=dCob*num(cfg.diaria);
+    var dCob=Math.ceil(r.dias),mo=dCob*num(cfg.diaria)*fatorNivel(o);
     r.itens.push({t:"Mão de obra ("+dCob+(dCob>1?" diárias":" diária")+")",v:mo});
     if(num(cfg.diaria_ajudante)>0){var aj=dCob*num(cfg.diaria_ajudante);mo+=aj;r.itens.push({t:"Ajudante ("+dCob+(dCob>1?" diárias":" diária")+")",v:aj})}
     r.maoObra=mo;
   }else{
-    o.servicos.forEach(function(s){var v=area*num(cfg["m2_"+s]);r.maoObra+=v;var pm=num(cfg["m2_"+s]);r.itens.push({t:SERV[s]+(pm?" ("+fmt(area)+" m² × "+brl(pm)+")":""),v:v,np:!pm})});
+    var fN=fatorNivel(o);o.servicos.forEach(function(s){var pm=num(cfg["m2_"+s])*fN;var v=area*pm;r.maoObra+=v;r.itens.push({t:SERV[s]+(pm?" ("+fmt(area)+" m² × "+brl(pm)+")":""),v:v,np:!pm})});
   }
   r.subtotal=r.maoObra+(o.clienteMaterial?0:r.material);
   var dPct=Math.min(100,Math.max(0,num(o.descPct))),dRs=Math.max(0,num(o.descRs));
@@ -207,8 +215,23 @@ $("#btnCalcular").addEventListener("click",function(){
   if(areaLiquida(atual)<=0){toast("Coloca a largura e a altura de pelo menos uma parede");return}
   mostrarResultado(true);
 });
+function renderNiveis(){
+  var box=$("#rNiveis"),n=niveis();if(!box)return;if(!n.base){box.innerHTML="";return}
+  if(!atual.nivel)atual.nivel="justo";
+  var max=n.prem.v||1,nomes={min:["Mínimo","o mais baixo"],justo:["Justo","seu preço normal"],prem:["Premium","caprichado"]};
+  box.innerHTML='<p class="nv-t">Quanto cobrar? <small>toque pra mudar</small></p>'+["min","justo","prem"].map(function(k){
+    return '<button class="nv'+(atual.nivel===k?' sel':'')+'" data-n="'+k+'"><span class="nv-n"><b>'+nomes[k][0]+'</b><small>'+nomes[k][1]+(n[k].sug?' · sugestão':'')+'</small></span>'+
+      '<span class="nv-bar"><i style="width:'+Math.max(12,Math.round(n[k].v/max*100))+'%"></i></span><span class="nv-v">'+brl(n[k].v)+'<small>'+n.unid+'</small></span></button>'}).join("")+
+    (n.min.sug||n.prem.sug?'<p class="nv-h">Mínimo e premium são sugestões (−20% e +40%). Ajuste em Preços.</p>':'');
+  $$(".nv",box).forEach(function(b){b.addEventListener("click",function(){
+    var antes=res?res.total:0;atual.nivel=b.getAttribute("data-n");mostrarResultado(false);
+    var depois=res.total,el=$("#rTotal"),t0=performance.now();
+    (function k(now){var p=Math.min(1,(now-t0)/500);el.textContent=brl(antes+(depois-antes)*p);if(p<1)requestAnimationFrame(k)})(t0);
+    el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");
+  })});
+}
 function mostrarResultado(anim){
-  res=calcular(atual);
+  res=calcular(atual);renderNiveis();
   $("#rTitulo").textContent=atual.cliente?("Orçamento de "+atual.cliente):"Orçamento pronto!";
   $("#rSub").textContent=fmt(res.area)+" m² · "+atual.servicos.map(function(s){return SERV[s]}).join(", ")+" · "+atual.demaos+(atual.demaos>1?" demãos":" demão");
   $("#rTotal").textContent=brl(res.total);
@@ -388,12 +411,16 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){navig
 
 
 /* ---------- voz: falar medidas e preços ---------- */
-var CAMPO_NOME={m2_pintura:"pintura/m²",m2_massa:"massa/m²",m2_selador:"selador/m²",m2_textura:"textura/m²",m2_grafiato:"grafiato/m²",diaria:"diária",diaria_ajudante:"ajudante",prod_pintura:"m² por dia",preco_lata18:"lata 18 L",preco_galao:"galão",preco_massa:"massa (lata)",preco_selador:"selador (lata)",regiao_m2:"região"};
+var CAMPO_NOME={m2_pintura_min:"mínimo",m2_pintura_prem:"premium",diaria_min:"diária mínima",diaria_prem:"diária premium",m2_pintura:"pintura/m²",m2_massa:"massa/m²",m2_selador:"selador/m²",m2_textura:"textura/m²",m2_grafiato:"grafiato/m²",diaria:"diária",diaria_ajudante:"ajudante",prod_pintura:"m² por dia",preco_lata18:"lata 18 L",preco_galao:"galão",preco_massa:"massa (lata)",preco_selador:"selador (lata)",regiao_m2:"região"};
 function vnum(v){return String(Math.round(v*100)/100).replace(".",",")}
 function piscar(el){if(!el)return;el.classList.remove("preenchido");void el.offsetWidth;el.classList.add("preenchido")}
 function aplicarPrecos(texto,box){
   var r=window.OPVoz.parsePrecos(texto),ks=Object.keys(r);
   if(!ks.length){toast("Não peguei nenhum preço. Tenta: \"pintura 15 reais o metro, lata 420\"");return}
+  var dmode=cfg.modo==="diaria";if("nivel_min" in r){r[dmode?"diaria_min":"m2_pintura_min"]=r.nivel_min;delete r.nivel_min}
+  if("nivel_prem" in r){r[dmode?"diaria_prem":"m2_pintura_prem"]=r.nivel_prem;delete r.nivel_prem}
+  if("nivel_justo" in r){if(!(dmode?"diaria":"m2_pintura" in r))r[dmode?"diaria":"m2_pintura"]=r.nivel_justo;delete r.nivel_justo}
+  ks=Object.keys(r);
   ks.forEach(function(k){cfg[k]=vnum(r[k])});saveCfg();
   $$("[data-k]").forEach(function(el){var k=el.getAttribute("data-k");if(k in r){el.value=cfg[k];piscar(el)}});
   toast("Preenchi: "+ks.map(function(k){return CAMPO_NOME[k]+" "+cfg[k]}).join(" · "));

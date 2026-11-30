@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <div id="app">
@@ -48,9 +48,9 @@
       </svg>
     </div>
     <h1>Pare de fazer orçamento <span class="hl">no chute</span></h1>
-    <p class="lead">Mede a parede, coloca seus preços e o app calcula tinta, material, prazo e o valor pro cliente.</p>
-    <button class="btn big" data-go="s-dores">FAZER MEU ORÇAMENTO GRÁTIS</button>
-    <p class="mini">Sem cadastro · funciona no celular</p>
+    <p class="lead">Responda 5 perguntas rápidas e descubra se você está cobrando menos do que devia.</p>
+    <button class="btn big" data-go="s-dores">DESCOBRIR SE ESTOU PERDENDO DINHEIRO</button>
+    <p class="mini">Teste grátis · leva 1 minuto · sem cadastro</p>
     <button class="link" id="btnJaComprei">Já comprei? Entrar no app</button>
   </div>
 </section>
@@ -166,14 +166,15 @@
 
     <div class="passo" data-demo="3">
       <p class="p-num"><b>3</b><span>PASSO 3 DE 4</span></p>
-      <h3>Ajusta do seu jeito</h3><p class="p-sub">Dá desconto ou deixa o cliente comprar o material. O total muda na hora.</p>
+      <h3>Você escolhe quanto cobrar</h3><p class="p-sub">Mínimo, justo ou premium, com os seus preços. O total muda na hora.</p>
       <div class="cel"><div class="tela">
-        <div class="t-top">AJUSTES <span>✕</span></div>
-        <div class="d3-row"><span>Cliente compra o material</span><i class="sw d3-sw"></i></div>
-        <div class="d3-row"><span>Desconto</span><b class="d3-desc">0%</b></div>
-        <div class="d3-bar"><i class="d3-fill"></i></div>
-        <div class="d2-tot dark"><small>Total</small><b class="d3-v">R$ 648</b></div>
-        <div class="t-btn on">Gerar PDF</div>
+        <div class="t-top">QUANTO COBRAR? <span>✕</span></div>
+        <div class="d3n" data-n="0"><span><b>Mínimo</b><small>o mais baixo</small></span><i><em style="width:55%"></em></i><b>R$ 12<small>/m²</small></b></div>
+        <div class="d3n" data-n="1"><span><b>Justo</b><small>seu preço normal</small></span><i><em style="width:70%"></em></i><b>R$ 15<small>/m²</small></b></div>
+        <div class="d3n" data-n="2"><span><b>Premium</b><small>caprichado</small></span><i><em style="width:100%"></em></i><b>R$ 21<small>/m²</small></b></div>
+        <div class="d2-tot dark"><small>19,92 m² · pintura</small><b class="d3-v">R$ 299</b></div>
+        <div class="dedo"></div>
+        <div class="t-btn on">Colocar no orçamento</div>
       </div></div>
     </div>
 
@@ -249,6 +250,12 @@
         <label>Textura (R$/m²)<input inputmode="decimal" data-k="m2_textura" placeholder="0,00"></label>
         <label>Grafiato (R$/m²)<input inputmode="decimal" data-k="m2_grafiato" placeholder="0,00"></label>
       </div>
+      <p class="nv-cfg">Seus 3 níveis de preço da pintura <small>(opcional)</small></p>
+      <div class="grid2">
+        <label>Mínimo (R$/m²)<input inputmode="decimal" data-k="m2_pintura_min" placeholder="vazio = −20%"></label>
+        <label>Premium (R$/m²)<input inputmode="decimal" data-k="m2_pintura_prem" placeholder="vazio = +40%"></label>
+      </div>
+      <p class="hint">O justo é o seu preço da pintura acima. No orçamento você escolhe o nível e o total muda.</p>
     </div>
 
     <div id="boxDiaria" class="card">
@@ -257,6 +264,11 @@
         <label>Sua diária (R$)<input inputmode="decimal" data-k="diaria" placeholder="0,00"></label>
         <label>Quantos m² pinta por dia<input inputmode="decimal" data-k="prod_pintura" placeholder="40"></label>
         <label>Diária do ajudante (R$)<input inputmode="decimal" data-k="diaria_ajudante" placeholder="0 = sem ajudante"></label>
+      </div>
+      <p class="nv-cfg">Seus 3 níveis de diária <small>(opcional)</small></p>
+      <div class="grid2">
+        <label>Diária mínima (R$)<input inputmode="decimal" data-k="diaria_min" placeholder="vazio = −20%"></label>
+        <label>Diária premium (R$)<input inputmode="decimal" data-k="diaria_prem" placeholder="vazio = +40%"></label>
       </div>
     </div>
 
@@ -343,6 +355,7 @@
       <div id="rTotalObs" class="hint"></div>
     </div>
 
+    <div class="niveis" id="rNiveis"></div>
     <div class="rows" id="rRows"></div>
     <div id="rRegiao"></div>
 
@@ -478,12 +491,19 @@
           <label>Textura<input inputmode="decimal" data-k="m2_textura"></label>
           <label>Grafiato<input inputmode="decimal" data-k="m2_grafiato"></label>
         </div>
+        <p class="nv-cfg">Níveis da pintura (R$/m²)</p>
+        <div class="grid2">
+          <label>Mínimo<input inputmode="decimal" data-k="m2_pintura_min" placeholder="vazio = −20%"></label>
+          <label>Premium<input inputmode="decimal" data-k="m2_pintura_prem" placeholder="vazio = +40%"></label>
+        </div>
       </div>
       <div class="card">
         <h3>Diária</h3>
         <div class="grid2">
           <label>Sua diária (R$)<input inputmode="decimal" data-k="diaria"></label>
           <label>Ajudante (R$/dia)<input inputmode="decimal" data-k="diaria_ajudante"></label>
+          <label>Diária mínima<input inputmode="decimal" data-k="diaria_min" placeholder="vazio = −20%"></label>
+          <label>Diária premium<input inputmode="decimal" data-k="diaria_prem" placeholder="vazio = +40%"></label>
         </div>
       </div>
       <div class="card">
@@ -565,9 +585,9 @@
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js?v=11"></script>
-<script src="voz.js?v=11"></script>
-<script src="app.js?v=11"></script>
-<script src="funil.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="voz.js?v=12"></script>
+<script src="app.js?v=12"></script>
+<script src="funil.js?v=12"></script>
 </body>
 </html>

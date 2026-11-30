@@ -124,11 +124,14 @@ async function d2(el){
   await sleep(2200);
 }
 async function d3(el){
-  var sw=$(".d3-sw",el),d=$(".d3-desc",el),f=$(".d3-fill",el),v=$(".d3-v",el);
-  sw.classList.remove("on");d.textContent="0%";f.style.width="0%";v.textContent="R$ 648";await sleep(900);
-  sw.classList.add("on");await sleep(250);await conta(v,648,458,600);await sleep(1000);
-  for(var p=0;p<=10;p++){d.textContent=p+"%";f.style.width=(p*10)+"%";v.textContent=brl(458*(1-p/100));await sleep(110)}
-  await sleep(1400);sw.classList.remove("on");await sleep(200);await conta(v,458*0.9,648*0.9,600);await sleep(1600);
+  var rows=$$(".d3n",el),v=$(".d3-v",el),dedo=$(".dedo",el),precos=[12,15,21],area=19.92,cur=1;
+  function sel(i){rows.forEach(function(r,j){r.classList.toggle("sel",j===i)})}
+  sel(1);v.textContent=brl(15*area);dedo.classList.remove("in");await sleep(800);
+  var seq=[0,2,1];
+  for(var s=0;s<seq.length;s++){var i=seq[s],r=rows[i];
+    dedo.style.top=(r.offsetTop+r.offsetHeight/2-14)+"px";dedo.classList.add("in");await sleep(500);
+    dedo.classList.add("tap");sel(i);await conta(v,precos[cur]*area,precos[i]*area,550);cur=i;await sleep(250);dedo.classList.remove("tap");await sleep(900)}
+  dedo.classList.remove("in");await sleep(1200);
 }
 function conta(el,a,b,ms){var t0=performance.now();return new Promise(function(r){(function k(n){var p=Math.min(1,(n-t0)/ms);el.textContent=brl(a+(b-a)*p);if(p<1)requestAnimationFrame(k);else r()})(t0)})}
 async function d4(el){
