@@ -9,6 +9,7 @@ var brl=function(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")};
 /* ---------- respostas ---------- */
 var UFS=[["AC","Acre","do"],["AL","Alagoas","de"],["AP","Amapá","do"],["AM","Amazonas","do"],["BA","Bahia","da"],["CE","Ceará","do"],["DF","Distrito Federal","do"],["ES","Espírito Santo","do"],["GO","Goiás","de"],["MA","Maranhão","do"],["MT","Mato Grosso","do"],["MS","Mato Grosso do Sul","do"],["MG","Minas Gerais","de"],["PA","Pará","do"],["PB","Paraíba","da"],["PR","Paraná","do"],["PE","Pernambuco","de"],["PI","Piauí","do"],["RJ","Rio de Janeiro","do"],["RN","Rio Grande do Norte","do"],["RS","Rio Grande do Sul","do"],["RO","Rondônia","de"],["RR","Roraima","de"],["SC","Santa Catarina","de"],["SP","São Paulo","de"],["SE","Sergipe","de"],["TO","Tocantins","do"]];
 var Q=[
+ {k:"servico",t:"Qual é o seu serviço?",o:[["pintor","🎨","Pintor"],["textura","🖌️","Pintor, textura e grafiato"],["tudo","🛠️","Faço de tudo (pintura também)"],["pedreiro","🧱","Pedreiro que também pinta"],["outro","🏠","Outro serviço"]]},
  {k:"uf",t:"Em que estado você trabalha?",grid:true,o:UFS.map(function(u){return [u[0],u[0],u[1]]})},
  {k:"como",t:"Como você faz seus orçamentos hoje?",o:[["cabeca","🧠","De cabeça"],["caderno","📒","Anoto no caderno"],["calc","📱","Na calculadora do celular"],["planilha","📊","Planilha ou outro app"]]},
  {k:"preco",t:"Quanto você cobra hoje pelo m² de pintura?",o:[["10","💵","Até R$ 10"],["13","💵","De R$ 10 a R$ 15"],["18","💵","De R$ 15 a R$ 20"],["25","💵","De R$ 20 a R$ 30"],["32","💵","Mais de R$ 30"],["diaria","📅","Cobro por diária"]]},
@@ -23,7 +24,10 @@ function txt(k){var q=Q.filter(function(x){return x.k===k})[0];if(!q)return"";va
 function estado(){var u=UFS.filter(function(x){return x[0]===R.uf})[0];return u?{sigla:u[0],nome:u[1],prep:u[2]}:null}
 function personalizar(){var e=estado();
   var selo=$("#s-diag .selo");if(selo)selo.textContent="SEU DIAGNÓSTICO"+(e?" · "+e.nome.toUpperCase():"");
-  var fx=$(".topo-faixa");if(fx)fx.textContent=e?("PINTOR "+e.prep.toUpperCase()+" "+e.nome.toUpperCase()+", PARE DE COBRAR NO CHUTE"):"PINTOR, PARE DE COBRAR NO CHUTE";
+  var quem=({pedreiro:"PEDREIRO",tudo:"PROFISSIONAL",outro:"PROFISSIONAL"})[R.servico]||"PINTOR";
+  var fim=quem==="PINTOR"?"":" NA PINTURA";
+  var fx=$(".topo-faixa");if(fx)fx.textContent=(e?(quem+" "+e.prep.toUpperCase()+" "+e.nome.toUpperCase()):quem)+", PARE DE COBRAR NO CHUTE"+fim;
+  var aviso=$("#avisoServ");if(aviso)aviso.hidden=!(R.servico==="pedreiro"||R.servico==="outro"||R.servico==="tudo");
 }
 personalizar();
 /* ---------- 1. dores ---------- */
@@ -53,7 +57,7 @@ $("#qVoltar").addEventListener("click",function(){if(qi>0){qi--;renderQ()}else g
 var analisando=false;
 async function analisar(){
   if(analisando)return;analisando=true;go("s-analise");
-  var itens=[["Conferindo onde você trabalha",txt("uf")],["Analisando como você faz seus orçamentos",txt("como")],["Conferindo quanto você cobra",txt("preco")],["Verificando o que acontece quando você passa o preço",txt("reacao")],["Medindo o tempo que você gasta em cada orçamento",txt("tempo")],["Checando o risco de esquecer material",txt("esqueceu")]];
+  var itens=[["Conferindo onde você trabalha",txt("uf")],["Analisando como você faz seus orçamentos",txt("como")],["Conferindo quanto você cobra",txt("preco")],["Verificando o que acontece quando você passa o preço",txt("reacao")],["Medindo o tempo que você gasta em cada orçamento",txt("tempo")],["Checando o risco de esquecer material",txt("esqueceu")],["Preparando o app pro seu serviço",txt("servico")]];
   var ul=$("#checks");ul.innerHTML=itens.map(function(it){return '<li><span class="ck"></span><div><b>'+it[0]+'</b><small>Você respondeu: “'+it[1]+'”</small></div></li>'}).join("");
   var lis=$$("li",ul),fg=$("#anelFg"),pct=$("#anelPct"),C=2*Math.PI*50;fg.style.strokeDasharray=C;
   var p=0,dur=6200,t0=performance.now();

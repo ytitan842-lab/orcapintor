@@ -439,3 +439,5 @@ a.btn{text-align:center;text-decoration:none}
 .q-uf .q-opt{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;padding:10px 4px;border-radius:14px;min-height:62px}
 .q-uf .q-opt b{font-size:18px;font-weight:900;line-height:1}.q-uf .q-opt small{font-size:9.5px;font-weight:700;color:var(--mut);line-height:1.15}
 .q-uf .q-opt.sel small{color:var(--txt)}
+
+.aviso-serv{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,194,61,.1);border:1.5px solid rgba(255,194,61,.45);font-size:14px}
