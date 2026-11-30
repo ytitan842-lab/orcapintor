@@ -441,3 +441,42 @@ a.btn{text-align:center;text-decoration:none}
 .q-uf .q-opt.sel small{color:var(--txt)}
 
 .aviso-serv{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:rgba(255,194,61,.1);border:1.5px solid rgba(255,194,61,.45);font-size:14px}
+
+/* ================= PÁGINA DE VENDAS EM TEMA CLARO (como a do concorrente) ================= */
+.vendas{--card:#ffffff;--linha:#e6dfd2;--mut:#6b6252;--txt:#1d2733;background:#f4f1ea;color:#1d2733}
+body:has(#s-paywall.on),html:has(#s-paywall.on){background:#f4f1ea}
+.vendas .topo-faixa{background:#ffc23d;color:#1d2733}
+.vendas .v-h1{color:#1d2733}
+.vendas .mk{background:linear-gradient(transparent 55%,#ffc23d 55%)}
+.vendas .v-sec h2{color:#1d2733}
+.vendas .vs,.vendas .v-x,.vendas .v-pv,.vendas .v-tudo div,.vendas .v-faq details,.vendas .v-com li,.vendas .v-gar,.vendas .v-faz p,.vendas .bn{box-shadow:0 2px 10px rgba(60,45,20,.06)}
+.vendas .vs-ic,.vendas .vs-tab p,.vendas .vs-niv p,.vendas .vx-q,.vendas .vo-eq span{background:#f4f1ea;color:#1d2733}
+.vendas .vs-ic b{color:#d9650c}
+.vendas .vs-niv i{background:#ff7a1a}
+.vendas .vs h3 em{color:#d9650c}
+.vendas .vs-ar{color:#e0a400}
+.vendas .v-ok{background:#fff8e3;border-color:#ffc23d}.vendas .v-ok .vx-t{color:#9a6b00}
+.vendas .vo-eq em{color:#e0a400}.vendas .vo-eq .fim{background:#ffc23d;color:#2a1d00}
+.vendas .v-down{color:#e0a400}
+.vendas .v-x .vx-t,.vendas .r{color:#d8342a}.vendas .g{color:#15924a}
+.vendas .v-faz i{color:#d9650c}
+.vendas .v-tudo i{background:#fff1e3}
+.vendas .bn{border-color:#f6c79f}.vendas .bn small{color:#d9650c}
+.vendas .pv-s{color:#15924a}.vendas .pv-n{color:#d8342a}
+.vendas .v-oferta{background:#fff;border-color:#ff7a1a;box-shadow:0 10px 30px rgba(255,122,26,.18)}
+.vendas .plan{background:#fff}.vendas .plan .price{color:#d9650c}
+.vendas .plan.best{background:#fff8ef}
+.vendas .v-inc li{color:#1d2733}
+.vendas .gar-n{border-color:#e0a400;color:#c48d00}
+.vendas .v-fim-p{color:#c48d00}
+.vendas .v-faq summary::after{color:#d9650c}
+.vendas .v-arr{color:#8a8070}
+.vendas .btn.ghost{border-color:#d6cdbd;color:#1d2733;background:#fff}
+.vendas .lock{background:rgba(255,255,255,.55);color:#1d2733}
+.vendas .pdfx{box-shadow:0 8px 22px rgba(60,45,20,.15);border:1px solid #ece6da}
+.vendas .vad-cel{border-color:#1d2733}
+.vendas .fn-cap{color:#8a8070}
+.vendas .v-sticky{background:linear-gradient(rgba(244,241,234,0),rgba(244,241,234,.97) 35%)}
+.vendas .link{color:#4c5a68}
+.vendas .vad-t{color:#fff!important}
+.plan .price{white-space:nowrap}.plan#planoMensal .price{font-size:22px}
